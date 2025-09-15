@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiches Expertise</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #e0e7ff 0%, #16223e 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            background: #16223e;
+            color: #fff;
+            padding: 20px 40px;
+        }
+        .logo {
+            height: 60px;
+            margin-right: 30px;
+        }
+        h1 {
+            margin: 0;
+            font-size: 2.2em;
+            letter-spacing: 2px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 80px;
+        }
+        .styled-btn {
+            background: linear-gradient(90deg, #0052cc, #16223e);
+            color: #fff;
+            border: none;
+            border-radius: 30px;
+            padding: 18px 40px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            transition: background 0.3s, transform 0.2s;
+            margin-top: 40px;
+            width: 350px;
+            max-width: 90vw;
+            text-align: center;
+        }
+        .styled-btn:hover {
+            background: linear-gradient(90deg, #007fff, #0052cc);
+            transform: translateY(-2px) scale(1.04);
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <img src="data:image/png;base64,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" alt="Logo" class="logo">
+        <h1>Fiches Expertise</h1>
+    </div>
+    <div class="container">
+        <button class="styled-btn" onclick="window.location.href='test dessins.html'">fiche moteur AC</button>
+    </div>
+</body>
+</html>

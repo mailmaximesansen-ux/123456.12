@@ -1,0 +1,2784 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Expertise Moteur Électrique AC</title>
+
+    <style>
+        /* Styles de base pour le formulaire */
+        body { font-family: Arial; margin: 20px; background: #ffffff; }
+        .section { background: #dee0df; padding: 15px; margin-bottom: 20px; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+        label { display: block; margin-top: 10px; font-weight: bold; }
+        .center-label {
+            text-align: center;
+            display: block;
+            width: 100%;
+            font-size: 2em;
+        }
+        input[type="text"], textarea, select {
+            width: 100% !important;
+            box-sizing: border-box;
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        .input-client {
+            font-size: 2em;
+            text-align: center;
+        }
+        input[type="number"] {
+            height: 33px; /* même hauteur que les autres champs */
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            width: 100% !important;
+        }
+        button { margin-top: 15px; padding: 10px 20px; background: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; }
+        button:hover { background: #2980b9; }
+        .retour-btn {
+            background: linear-gradient(90deg, #16223e, #0052cc);
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            padding: 12px 32px;
+            font-size: 1em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+            margin-top: 0;
+            margin-left: 0;
+            transition: background 0.3s, transform 0.2s;
+            position: absolute;
+            top: 20px;
+            right: 40px;
+            z-index: 100;
+        }
+        .retour-btn:hover {
+            background: linear-gradient(90deg, #0052cc, #16223e);
+            transform: translateY(-2px) scale(1.04);
+        }
+        #logo { width: 150px; margin-bottom: 20px; }
+        h1 {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        #controle-mecaniques-container > div[style*="display: flex"] > div {
+    flex: 1;
+    min-width: 120px;
+}
+#controle-mecaniques-container label {
+    margin-bottom: 2px;
+}
+    </style>
+    </head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <button class="retour-btn" onclick="window.location.href='index.html'">&#8592; Retour à la selections des fiches d'expertise</button>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAOAAAADgCAMAAAAt85rTAAAAk1BMVEUWIj7///8TIDw3PlMqM0sMGzpKUGIAACoAACQAFTYAAChydoIiLEXU1dgAACwAAC4AACAADDIAFDaztbsAACbf4OLn5+kACDEADzNobHoKGjmnqbC7vcL29vdcYXCho6oAAB2FiJPNztI6QVXDxMmZm6NNU2SOkZoAABhbYG9landvc4B6fokwOE85QFUAABEAAAnlRBXeAAAJZElEQVR4nO2da3eiOhSGhYpEpoB4AYpSq/XSsXVm/v+vOyQEFSUbEoieuPJ+mjUFzcMml31J7PXN3nNLA6ouDai6NKDq0oCqSwOqLg2oujSg6tKAqksDqi4NqLo0oOrSgKpLA6ouDai6NKDq0oCqSwOqLg2oujSg6tKAqksDqi4NeCPTeoSE7cANaPZ3g/tr1xMl5AYc/hiP0MK5G+CvhwAaA+vJAWejJwc0fo2fHDB1hMYZdQCNpf/kgMariAlVAtxMnxzQ2CVPDhgKTBVKARqr4MkBDY97nFEMcOI9OaBx5F2SqgbooicHNA7DJwcMOU2oHKCx5Zsq1AN0+QZS9QB/863XlAPk9exVCTqd9C17FM1uudDxc/e9mm/Chq1zo9dGYn9C+MHbWn7AUjzWSoZx5KHgbd4I8iUx6+XN2R+w4o3MdBS6N4cR+jNPawEXDYZA02bfn/IuZLrMTVgR+lVrxgYx+GDPvp1zEux1nXwZj75rrLiMaj8EAR9xB3epRmO0hAlr37ExMEzP+QNr3afPvE/QiKu45v4R8JoLJJkk5AcTZw0A1sVVknf2vU2GqGvJSICaHxOAsMbfQS771r5AAkZOhncEzGQuGN20Buw7NyIpNEkp7BFgw0/IDvaGfaNQBk1Wjv6D/aZBPckEVmnc0QoiWYBmwG5pwv5OH7D8u0BcW2KVxZg9GrInezNm84mEtXsyy0gQuzcxh5lgywa8VwK0sawes63MyR6x+dJ7pbCby2P2J9bbFq/YgLUrIIYkAgIjImO8GLEXefx+EpXMUi72kq16sh9+sw3I7ydRyQQE4lOVkz2asQGju1U6cQhwzasm+2TH5hPwk6ikVhs67OVMheMzBZwQ4VI1uYAB2/m9neytFzbfwhZug1RAaNS4GRW9Bfti7qzgWVIBIaNcz2umxb52LVpq2JMMaPrsRl9P9j7gQoqUjxSSW9IMLL2uPHvTY18p5idRSQYE4k/lyR4KhvImdUt6HGB5sgeuFPSTqB73ipYmeygY+iPmJ1HJBXQgQGN4/m4gGCrqJ1HJHUWBCItxOdkPgWDoXtBPopIKCAVxsW1OwwwUDBWpobyQVMAYGBqxiskeCoY2yNaAkgroAUFOrGJ8dIDrxi0bKBUQ8NBzvZMZDuqqE2E/iUomIOTg5coneygY2hNfZueSCQg1nApP9lAwtIWfRCU1JlPLRyZ7KBgK5jEaSSIgFAQ8KTGh5c665RzRkwoILkQLLSPoObTxk6jkAUY1kyDVFBhqZ238JCppgCY7cl/Szxv7b29t/CQqaYBAgrBsJfZ17fwkKlmADjA0NlU7P4lKEmAEvHhNJZyOKEkOYPC7PZ+xF01HlCQF0O+Cz7A7aZoMQNRJzWxbP4mqe8AEKiHhEFCqwKOuAU37s2n5Lyz+XUrV6hbQjKJuzCe4n7VCXQJaHuQY8GnT2k+i6gwwiUafXVnP6MJPouoA0LTGkY12y276Xq5W6YiS+AET51JTNBoOfuYNF56Nxbm9pUvA5BDOzgrDJk4ft0QPrugCsMXWnhCooiiLd3vL/wTwtekKpxM/6f6Ah6BBFIpItGzrsYB7D0xTX6gbP+negEuEz4NqdKlw2dYjAeekW4EbDk7yu1w+3glwmQ8bw0OTZ9E2HfEAwH3Rq2rTMZnMTtf/dwH8Pq2coWIKKpHtLY8FTD/PgwZUjE8lsr3loYBr/3JdCVWk5Ze3KNuqknTAn1HpG6BsNZHoAXEsSQZcm9dzGlTWa3TpJ1FJBUwP6MYeUMmPIbq9BZBMwD2qcgrA6qcul9m5pAGme6d6xRVBC1LB7S2AJAGGKxQwPhmqqWhZtlUlKYCLHQIsASxIu/STqDoHTBdvyAdHCqDAq31K/kbdArrLHfJqww3M0sJO/SSqrgBTd7IajOygySjPLGET3t4CiBvQ2i0ml5pv9z/vLzay/XHTNYg5dislw4ACcVHLLykK4nHCubwy7UrJ4NMHiSsvDai6NKDq0oCqSwOqLg2oujSg6tKALWXWnfXWbbLsVgKFQIjIpmFBCyEaKvLQdSzN8lH/xUQ0EmEieuf5qsS2j0fbLuIcY4RiemWecLPJDVO/Rb6CvxDozUix3K2Po0s4mZKSjJ69vj79M+6TVFI6J8EMM85vTN1VkX9w3kmFlPueZ5TGK8PYxvgsT8OYYUJ7Rm4JF0fxcCJ/0Olcbv6OYwwozMvjyT6J0uGR0fmgB1wbeZEapDt20Kl4b4JOgAGO2RhGiJmnp/Dbu3BlkBBguNmQR4933uCdOa6Tb7EqbfYjm+vSyXJNi1sxYLrZbHB2iVQykYNgZ3NytCz5PZdLwFkBmN2R4l+0uSvg5MtzYjcvaCFHGGT2w5Ys74wPcTLMj5zjgtgHA87+ed7fjGuR8Vh/shtXX1H0hc8swcdxVAIi28afdBDNOokB+nggSPOvxWdTbQPcF0tbjYgBbbMXB/4oGheATv6HTWZSXBu8ILmIj8zI84gBODZJ/RD32b6tAcnXLoN8mAkR3gxZagR+ZRdeL94uM+G/5Ba07b/ZlZMMx5kV2UB8KotrMwCdKPo7e4QFScEEbijJ2Q4+jKuNDjhLlrU232OHm0/64Np1cZfD7/I0Lc6JSQY5UCXgdrvEvVa49KK9BckwMzlc7yemFpyWAKl+8HMhFiSD440F45tR9E04b9iuD5JXDA8z6ea6zDrBu1+Q2XPQvwvAEDf5hTwJ3Ac3H/hfuA/iR4UPYcc/w4dfenzHCXA9EA96i46iUzyK0t9+yDcjX+9mxA9gjfzAc86As3+4B7oEy/rE+aQvP/ra0pnSOmb/6Dv+300+6BDAIEmQd8+VzOU8OMh7PmnqzWY4UpeWTraLi1d05phOxr0nJrTxPBjm8+CW/M8U97YF+Y8XiwLGLRerLVYy6a54cUhpyM1U7K1OnQ5v5cSAWc8a7orm99CpKGieW5+YkCh/BHSaaCWBonS6Ft2fM514dKg4siD6Q45wCJf5PJitRfEKMzNcSn8UY5qvRde7opYteSXMswNda8/S1luYxL2J+OLOcXXuy/LQ6zGYBidvgrQ7QqgY9Ie203917PMcl/kf5qvnFI8u8ybaelPS/cG6LnTjL3bsIGqPXnVpQNWlAVWXBlRdGlB1aUDVpQFVlwZUXRpQdWlA1aUBVZcGVF0aUHVpQNWlAVWXBlRdGlB1aUDVpQFVlwZUXRpQdfXN51Zv8PLc+g/nRqg6dMCYLgAAAABJRU5ErkJggg==" alt="Logo DV Group" id="logo">
+    <h1>Expertise – Moteur électrique AC</h1>
+
+    <!-- Renseignements fiche -->
+    <h2>RENSEIGNEMENT FICHE</h2>
+    <div class="section">
+    <label class="center-label">Client</label><input type="text" id="Client" class="input-client" style="width:100%" id="Client">
+    <div style="display: flex; gap: 20px;">
+        <div style="flex:1;">
+            <label>N° d'affaire</label>
+               <input type="number" id="affaire" name="affaire">
+            </div>
+            <div style="flex:1; display: flex; align-items: flex-end; gap: 8px;">
+                <button type="button" onclick="charger()">Charger devis</button>
+                <button type="button" class="btn-flottant" onclick="sauvegarder()">Sauvegarder devis</button>
+
+
+        </div>
+        <div style="flex:1;">
+            <label>N° d'entrée</label>
+            <input type="text" id="N°_d'entrée">
+        </div>
+        <div style="flex:1;">
+            <label>N° DV</label>
+            <input type="text" id="N°_DV">
+        </div>  
+    </div>
+</div>
+
+<script>
+    // creer PDF
+function creerPDF() {
+    const doc = new window.jspdf.jsPDF();
+    // Ajout du logo (base64 du HTML)
+    const logoImg = document.getElementById('logo').src;
+    doc.addImage(logoImg, 'PNG', 10, 8, 40, 26);
+    let y = 38; // espace augmenté sous le logo
+    // Titre principal centré
+    doc.setFontSize(20);
+    doc.text(document.querySelector('h1').innerText, 105, y, {align: 'center'});
+    y += 14;
+    doc.setFontSize(12);
+
+    // Définition des sections et des champs
+    const sections = [
+        {
+            title: 'RENSEIGNEMENTS FICHE',
+            fields: [
+                {label: 'Client', id: 'Client'},
+                {label: 'N° d\'affaire', id: 'affaire'},
+                {label: 'N° d\'entrée', id: "N°_d'entrée"},
+                {label: 'N° DV', id: 'N°_DV'}
+            ]
+        },
+        {
+            title: 'PLAQUE SIGNALITIQUE',
+            fields: [
+                {label: 'Marque', id: 'Marque'},
+                {label: 'Type', id: 'Type'},
+                {label: 'Numéro de série', id: 'Numero_serie'},
+                {label: 'Puissance (kW)', id: 'Puissance'},
+                {label: 'Vitesse (RPM)', id: 'Vitesse'},
+                {label: 'Tension (V)', id: 'Tension'},
+                {label: 'Courant (A)', id: 'Courant'},
+                {label: 'hauteur d\'axe (mm)', id: 'hauteur_axe'},
+                {label: 'Diamètre d\'arbre (mm)', id: 'diametre-arbre'},
+                {label: 'Bout d\'arbre', id: 'etat'},
+                {label: 'Fixations', id: 'fixations'},
+                {label: 'Fixations desc', id: 'fixations-desc'}
+            ]
+        },
+        {
+            title: 'OPTIONS',
+            fields: [
+                {label: 'Ventilateur Forcé', id: 'Ventilateur Forcé', type: 'checkbox'},
+                {label: 'Turbine', id: 'Turbine', type: 'checkbox'},
+                {label: 'Réducteur', id: 'reducteur', type: 'checkbox'},
+                {label: 'Pompe', id: 'Pompe', type: 'checkbox'},
+                {label: 'Pompe à vide', id: 'Pompe a vide', type: 'checkbox'},
+                {label: 'Rotor Bobine', id: 'Rotor Bobine', type: 'checkbox'},
+                {label: 'Autre', id: 'Autre', type: 'checkbox'}
+            ]
+        },
+        {
+            title: 'CONTRÔLE AVANT DÉMONTAGE',
+            fields: [
+                {label: 'Couplage', id: 'couplage'},
+                {label: 'Résistance d\'isolement (MΩ)', id: 'resistance_isolement'},
+                {label: 'Continuité', id: 'continuite'},
+                {label: 'Résistance rotor U', id: 'resistance_rotor_U'},
+                {label: 'Résistance rotor V', id: 'resistance_rotor_V'},
+                {label: 'Résistance rotor W', id: 'resistance_rotor_W'},
+                {label: 'Résistance isolement rotor', id: 'resistance_isolement_rotor'},
+                {label: 'Continuité rotor', id: 'continuite_rotor'},
+                {label: 'Équilibrage', id: 'Equilibrage'},
+                {label: 'Temps', id: 'Temps'}
+            ]
+        },
+        {
+            title: 'CONTRÔLE GENERAL',
+            fields: [
+                {label: 'Boite à bornes', id: 'etat_bornes'},
+                {label: 'Pattes de fixation', id: 'pattes_fixation'},
+                {label: 'Planchette', id: 'etat_Planchette'},
+                {label: 'Cosses', id: 'etat_cosses'},
+                {label: 'Capot ventilateur', id: 'etat_capot'},
+                {label: 'Ventilateur', id: 'etat_ventilateur'}
+            ]
+        },
+        {
+            title: 'OBSERVATIONS',
+            fields: [
+                {label: 'Roulement AV', id: 'Roulement AV'},
+                {label: 'Roulement AR', id: 'Roulement AR'},
+                {label: 'Joint AV', id: 'Joint AV'},
+                {label: 'Joint AR', id: 'Joint AR'},
+                {label: 'a commander Roulement AV', id: 'a_commander1', type: 'checkbox'},
+                {label: 'a commander Roulement AR', id: 'a_commander2', type: 'checkbox'},
+                {label: 'a commander Joint AV', id: 'a_commander3', type: 'checkbox'},
+                {label: 'a commander Joint AR', id: 'a_commander4', type: 'checkbox'}
+            ]
+        },
+        {
+            title: 'TECHNICIEN',
+            fields: [
+                {label: 'Nom du technicien', id: 'technicien'},
+                {label: 'Date', id: 'date_technicien'}
+            ]
+        },
+        {
+            title: 'PIÈCE À COMMANDER',
+            fields: [
+                {label: 'Pièce à commander', id: 'piece_commander'}
+            ]
+        }
+    ];
+
+    sections.forEach(section => {
+        // Calcul de la hauteur du bloc pour la section
+        let blocY = y + 4;
+        let blocHeight = 10 + section.fields.length * 7;
+        // Si le bloc dépasse la page, nouvelle page
+        if (blocY + blocHeight > 285) { doc.addPage(); y = 20; blocY = y + 4; }
+
+        // Bloc visuel (rectangle)
+        doc.setDrawColor(0, 70, 140);
+        doc.setLineWidth(0.5);
+        doc.roundedRect(8, blocY - 8, 194, blocHeight, 3, 3);
+
+        // Titre de section
+        doc.setFontSize(14);
+        doc.setTextColor(0, 70, 140);
+        y = blocY;
+        doc.text(section.title, 14, y);
+        y += 7;
+        doc.setFontSize(11);
+        doc.setTextColor(0,0,0);
+        section.fields.forEach(champ => {
+            const el = document.getElementById(champ.id);
+            if (el) {
+                let val = '';
+                let color = [0,0,0];
+                if (champ.type === 'checkbox') {
+                    val = el.checked ? 'Oui' : 'Non';
+                } else {
+                    val = el.value;
+                }
+                // Couleur dynamique selon la valeur ou le style
+                if (val === 'Mauvais' || (el.style && (el.style.color === 'red' || el.style.color === 'rgb(255, 0, 0)'))) {
+                    color = [220,0,0];
+                } else if (val === 'Bon' || (el.style && (el.style.color === 'green' || el.style.color === 'rgb(0, 128, 0)'))) {
+                    color = [0,150,0];
+                } else if (val === 'À commander' || (el.style && (el.style.color === 'orange' || el.style.color === 'rgb(255, 165, 0)'))) {
+                    color = [255,140,0];
+                } else if (val === 'Stock' || (el.style && (el.style.color === 'violet' || el.style.color === 'rgb(238, 130, 238)'))) {
+                    color = [120,0,180];
+                }
+                doc.setTextColor(0,0,0);
+                doc.text(`${champ.label} :`, 18, y);
+                doc.setTextColor(...color);
+                doc.text(`${val}`, 80, y);
+                doc.setTextColor(0,0,0);
+                y += 7;
+                if (y > 270) { doc.addPage(); y = 20; }
+            }
+        });
+        y += 2;
+    });
+
+    // Récupérer la valeur du client et du champ affaire pour nommer le PDF
+    const clientValue = document.getElementById('Client')?.value?.trim() || 'client';
+    const affaireValue = document.getElementById('affaire')?.value?.trim() || 'affaire';
+    const fileName = clientValue + ' ' + affaireValue + '.pdf';
+    doc.save(fileName);
+}
+</script>
+
+    <!--Renseignements moteur-->
+<h2>PLAQUE SIGNALITIQUE</h2> 
+        <div class="section">
+            <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; align-items: end;">
+                <div>
+                    <label>Marque</label>
+                    <input type="text" id="Marque">
+                </div>
+                <div>
+                    <label>Type</label>
+                    <input type="text" id="Type">
+                </div>
+                <div>
+                    <label>Numéro de série</label>
+                    <input type="text" id="Numero_serie">
+                </div>
+                <div>
+                    <label>Puissance (kW)</label>
+                    <input type="text" id="Puissance">
+                </div>
+                <div>
+                    <label>Vitesse (RPM)</label>
+                    <input type="text" id="Vitesse">
+                </div>
+                <div>
+                    <label>Tension (V)</label>
+                    <input type="text" id="Tension">
+                </div>
+                <div>
+                    <label>Courant (A)</label>
+                    <input type="text" id="Courant">
+                </div>
+                <div>
+                    <label>hauteur d'axe (mm)</label>
+                    <input type="text" id="hauteur_axe">
+                </div>
+                <div>
+                    <label>Diamètre d'arbre (mm)</label>
+                    <input type="text" id="diametre-arbre">
+                </div>
+                <div style="display: flex; align-items: flex-end; gap: 8px;">
+                    <div style="flex:1;">
+                        <label>Bout d'arbre</label>
+                        <select id="etat" style="width:100%" >
+                            <option value="" selected disabled>-- Sélectionner --</option>
+                            <option> Accouplement </option>
+                            <option> Poulie </option>
+                            <option> Pignon </option>
+                        </select>
+                    </div>
+                    <button type="button" class="etat" id="annuler-bout-arbre">X</button>
+                </div>
+                <div style="display: flex; align-items: flex-end; gap: 8px;">
+                    <div style="flex:1;">
+                        <label>Fixations</label>
+                        <select id="fixations" style="width:100%">
+                            <option value="" selected disabled>-- Sélectionner --</option>
+                            <option> B3 </option>
+                            <option> B5F </option>
+                            <option> B14F </option>
+                            <option> B35F </option>
+                            <option> B34F </option>
+                        </select>
+                    </div>
+                    <input type="text" id="fixations-desc" placeholder="Diamètre..." style="display:none; flex:1; margin-bottom:2px;" />
+                    <button type="button" class="etat" id="annuler-fixations">X</button>
+                </div>
+            </div>
+            </div>
+<!--option-->
+    <h2>OPTION</h2>
+    <div class="section" id="option-container">
+        <div style="display: flex; align-items: center; gap: 30px; margin-bottom: 10px;">
+            <span style="display: flex; align-items: center; gap: 5px;">
+                <input type="checkbox" id="frein" name="frein" style="width:auto;">
+                <label for="frein" style="margin:0;">Frein</label>
+            </span>
+            <span style="display: flex; align-items: center; gap: 5px;">
+                <input type="checkbox" id="codeur" name="codeur" style="width:auto;">
+                <label for="codeur" style="margin:0;">Codeur</label>
+            </span>
+            <span style="display: flex; align-items: center; gap: 5px;">
+                <input type="checkbox" id="Tachymètre" name="Tachymètre" style="width:auto;" onchange="document.getElementById('tachymetre-container').style.display = this.checked ? 'block' : 'none';">
+                <label for="Tachymètre" style="margin:0;">Tachymètre</label>
+            </span>
+        </div>
+    </div>
+
+
+            <!-- Section avec les cases à cocher -->
+            <div class="section" id="checkbox" style="margin-top: 16px;">
+            <div style="margin: 8px 0 0 0;">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px 32px; align-items: center; margin-top: 4px;">
+                    <label style="display:flex;align-items:center;gap:8px;font-weight:bold;">
+                        <input type="checkbox" id="Ventilateur Forcé" name="Ventilateur Forcé">
+                        Ventilateur Forcé
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;font-weight:bold;">
+                        <input type="checkbox" id="Turbine" name="Turbine">
+                        Turbine
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;font-weight:bold;">
+                        <input type="checkbox" id="reducteur" name="reducteur">
+                        Réducteur
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;font-weight:bold;">
+                        <input type="checkbox" id="Pompe" name="Pompe">
+                        Pompe
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;font-weight:bold;">
+                        <input type="checkbox" id="Pompe a vide" name="Pompe a vide">
+                        Pompe à vide
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;font-weight:bold;">
+                        <input type="checkbox" id="Rotor Bobine" name="Rotor Bobine">
+                        Rotor Bobine
+                    </label>
+                    <label style="display:flex;align-items:center;gap:8px;font-weight:bold;">
+                        <input type="checkbox" id="Autre" name="Autre">
+                        Autre
+                    </label>
+                </div>
+            </div>
+        </div>
+
+            <!-- Script pour la section PLAQUE SIGNALITIQUE -->
+            <script>
+                // Bouton X pour Bout d'arbre
+                document.getElementById('annuler-bout-arbre').addEventListener('click', function() {
+                    var select = document.querySelector('select#etat');
+                    if (select) select.selectedIndex = 0;
+                });
+                // Bouton X pour Fixations
+                document.getElementById('annuler-fixations').addEventListener('click', function() {
+                    var select = document.querySelector('select#fixations');
+                    if (select) select.selectedIndex = 0;
+                    document.getElementById('fixations-desc').style.display = 'none';
+                    document.getElementById('fixations-desc').value = '';
+                });
+                // Affiche le champ description si une valeur contenant 'F' est sélectionnée
+                document.getElementById('fixations').addEventListener('change', function() {
+                    var val = this.value.trim();
+                    var desc = document.getElementById('fixations-desc');
+                    if (val.includes('F')) {
+                        desc.style.display = '';
+                    } else {
+                        desc.style.display = 'none';
+                        desc.value = '';
+                    }
+                });
+            </script>
+
+<!--contrôle avant démontage-->
+<h2>CONTRÔLE AVANT DÉMONTAGE</h2>
+<div class="section">
+    <div style="display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap;">
+        <div style="flex:1; min-width:220px;">
+            <label for="couplage">Couplage</label>
+            <select id="couplage" style="width:100%" >
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option> Etoile (Y) en 1 </option>
+                <option> Etoile (Y) en 2 </option>
+                <option> Triangle (Δ) </option>
+                <option> Autre </option>
+            </select>
+        </div>
+        <div style="flex:1; min-width:220px;">
+            <label for="resistance_isolement">Résistance d'isolement (MΩ)</label>
+            <input type="number" id="resistance_isolement" step="1" min="0" style="width:100%;">
+        </div>
+        <div style="flex:1; min-width:220px;">
+            <label for="continuite">Continuité</label>
+            <select id="continuite" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+            </select>
+        </div>
+        </div>
+        <div id="rotor-fields" style="display:none;">
+            <div style="display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap;">
+                <div style="flex:1; min-width:220px;">
+                    <label for="resistance_rotor">Résistance rotor (Ω)</label>
+                    <input type="number" id="resistance_rotor_U" placeholder="Précisez la valeur..." step="1" min="0" style="width:100%;">
+                    <input type="number" id="resistance_rotor_V" placeholder="Précisez la valeur..." step="1" min="0" style="width:100%;">
+                    <input type="number" id="resistance_rotor_W" placeholder="Précisez la valeur..." step="1" min="0" style="width:100%;">
+                </div>
+                <div style="flex:1; min-width:220px;">
+                    <label for="resistance_isolement_rotor">Résistance d'isolement rotor (MΩ)</label>
+                    <input type="number" id="resistance_isolement_rotor" placeholder="Précisez la valeur..." step="1" min="0" style="width:100%;">
+                </div>
+                <div style="flex:1; min-width:220px;">
+                    <label for="continuite_rotor">Continuité rotor</label>
+                    <select id="continuite_rotor" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+                        <option value="" selected disabled>-- Sélectionner --</option>
+                        <option value="Bon" style="color:green">Bon</option>
+                        <option value="Mauvais" style="color:red">Mauvais</option>
+                    </select>
+            </div>
+            </div>
+            </div>
+            <div id="equilibrage-temps-fields" style="display:none;">
+                <div style="display: flex; gap: 24px; align-items: flex-end; flex-wrap: wrap;">
+                    <div style="flex:1; min-width:220px;">
+                        <label for="Equilibrage">Équilibrage</label>
+                        <select id="Equilibrage" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+                            <option value="" selected disabled>-- Sélectionner --</option>
+                            <option value="Bon" style="color:green">OUI</option>
+                            <option value="Mauvais" style="color:red">NON</option>
+                        </select>
+                    </div>
+                    <div id="temps-field" style="flex:1; min-width:220px; display:none;">
+                        <label for="Temps">Temps </label>
+                        <input type="number" id="Temps" placeholder="Précisez la valeur..." step="1" min="0" style="width:100%;">
+                    </div>
+</body>
+<script>
+// Affiche/masque le champ Temps selon la sélection Équilibrage
+document.addEventListener('DOMContentLoaded', function() {
+    var equilibrageSelect = document.getElementById('Equilibrage');
+    var tempsField = document.getElementById('temps-field');
+    function updateTempsField() {
+        if (equilibrageSelect && equilibrageSelect.value === 'Bon') {
+            tempsField.style.display = '';
+            // Sélectionne automatiquement le champ Temps
+            var tempsInput = document.getElementById('Temps');
+            if (tempsInput) tempsInput.focus();
+        } else {
+            tempsField.style.display = 'none';
+        }
+    }
+    if (equilibrageSelect && tempsField) {
+        equilibrageSelect.addEventListener('change', updateTempsField);
+        updateTempsField();
+    }
+});
+</script>
+<script>
+// Gestion de l'avertissement avant de quitter sans sauvegarder
+let sauvegardeEffectuee = false;
+
+function sauvegarder() {
+    sauvegardeEffectuee = true;
+    // ...existing code...
+}
+
+window.onbeforeunload = function(e) {
+    if (!sauvegardeEffectuee) {
+        const message = "Attention : Êtes-vous bien sûr de quitter sans sauvegarder ?";
+        e = e || window.event;
+        if (e) e.returnValue = message;
+        return message;
+    }
+};
+</script>
+                </div>
+            </div>
+</body>
+<script>
+// Affiche/masque les champs Équilibrage et Temps selon la case à cocher Ventilateur Forcé ou Turbine
+document.addEventListener('DOMContentLoaded', function() {
+    var ventiloCheckbox = document.getElementById('Ventilateur Forcé');
+    var turbineCheckbox = document.getElementById('Turbine');
+    var eqTempsFields = document.getElementById('equilibrage-temps-fields');
+    function updateEqTempsFields() {
+        if ((ventiloCheckbox && ventiloCheckbox.checked) || (turbineCheckbox && turbineCheckbox.checked)) {
+            eqTempsFields.style.display = '';
+        } else {
+            eqTempsFields.style.display = 'none';
+        }
+    }
+    if (ventiloCheckbox && turbineCheckbox && eqTempsFields) {
+        ventiloCheckbox.addEventListener('change', updateEqTempsFields);
+        turbineCheckbox.addEventListener('change', updateEqTempsFields);
+        updateEqTempsFields();
+    }
+});
+</script>
+        </div>
+
+</div>
+<script>
+// Affiche/masque les champs rotor selon la case à cocher
+document.addEventListener('DOMContentLoaded', function() {
+    var rotorCheckbox = document.getElementById('Rotor Bobine');
+    var rotorFields = document.getElementById('rotor-fields');
+    if(rotorCheckbox && rotorFields) {
+        function updateRotorFields() {
+            rotorFields.style.display = rotorCheckbox.checked ? '' : 'none';
+        }
+        rotorCheckbox.addEventListener('change', updateRotorFields);
+        updateRotorFields();
+    }
+});
+</script>
+
+<!--Contrôles généraux-->
+    <h2>CONTRÔLE GENERAL</h2>
+    <div class="section" style="display: flex; flex-wrap: wrap; gap: 24px;">
+        <div style="flex:1; min-width:220px;">
+            <label>Boite à bornes</label>
+            <select id="etat_bornes" style="width:100%" onchange="setBornesColor(this); handleCommanderBornes(this); handleStockBornes(this)">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+                <option value="À commander" style="color:orange">À commander</option>
+                <option value="Stock" style="color:violet">Stock</option>
+            </select>
+            <input type="text" id="stock_bornes_info" placeholder="Précisez le stock..." style="display:none;max-width:180px;" />
+        </div>
+        <div style="flex:1; min-width:220px;">
+            <label>Pattes de fixation</label>
+            <select id="pattes_fixation" name="pattes_fixation" style="width:100%" onchange="setBornesColor(this); handleCommanderPattesFixation(this); handleStockPattesFixation(this)">
+<script>
+function handleCommanderPattesFixation(select) {
+    const textarea = document.getElementById('piece_commander');
+    if (!textarea) return;
+    let contenu = textarea.value.split(',').map(x => x.trim()).filter(x => x.length > 0);
+    const index = contenu.indexOf('Pattes de fixation');
+    if (select.value === 'À commander') {
+        if (index === -1) contenu.push('Pattes de fixation');
+    } else {
+        if (index !== -1) contenu.splice(index, 1);
+    }
+    textarea.value = contenu.join(', ');
+}
+function handleStockPattesFixation(select) {
+    var champ = document.getElementById('stock_pattes_fixation_info');
+    if (!champ) return;
+    if (select.value === 'Stock') {
+        champ.style.display = '';
+        champ.focus();
+    } else {
+        champ.style.display = 'none';
+        champ.value = '';
+    }
+}
+</script>
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+                <option value="À commander" style="color:orange">À commander</option>
+                <option value="Stock" style="color:violet">Stock</option>
+            </select>
+            <input type="text" id="stock_pattes_fixation_info" placeholder="Précisez le stock..." style="display:none;max-width:180px;" />
+        </div>
+        <div style="flex:1; min-width:220px;">
+            <label>Planchette</label>
+            <select id="etat_Planchette" style="width:100%" onchange="setPlanchetteColor(this); handleCommanderPlanchette(this); handleStockPlanchette(this)">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+                <option value="À commander" style="color: orange">À commander</option>
+                <option value="Stock" style="color: violet">Stock</option>
+                <option value="Sans" >Sans</option>
+            </select>
+            <input type="text" id="stock_Planchette_info" placeholder="Précisez le stock..." style="display:none;max-width:180px;" />
+        </div>
+        <div style="flex:1; min-width:220px;">
+            <label>Cosses</label>
+            <select id="etat_cosses" style="width:100%" onchange="setCossesColor(this); handleCommanderCosses(this); handleStockCosses(this)">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+                <option value="À commander" style="color: orange">À commander</option>
+                <option value="Stock" style="color: violet">Stock</option>
+                <option value="Sans" >Sans</option>
+            </select>
+            <input type="text" id="stock_cosses_info" placeholder="Précisez le stock..." style="display:none;max-width:180px;" />
+        </div>
+        <div style="flex:1; min-width:220px;">
+            <label>Capot ventilateur</label>
+            <select id="etat_capot" style="width:100%" onchange="setCapotColor(this); handleCommanderCapot(this); handleStockCapot(this)">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+                <option value="À commander" style="color: orange">À commander</option>
+                <option value="Stock" style="color: violet">Stock</option>
+                <option value="Sans" >Sans</option>
+            </select>
+            <input type="text" id="stock_capot_info" placeholder="Précisez le stock..." style="display:none;max-width:180px;" />
+        </div>
+        <div style="flex:1; min-width:220px;">
+            <label>Ventilateur</label>
+            <select id="etat_ventilateur" style="width:100%" onchange="setVentilateurColor(this); handleCommanderVentilateur(this); handleStockVentilateur(this)">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+                <option value="À commander" style="color: orange">À commander</option>
+                <option value="Stock" style="color: violet">Stock</option>
+                <option value="Sans" >Sans</option>
+            </select>
+        </div>
+    </div>
+<script>
+function setBornesColor(select) {
+    if (select.value === 'Bon') {
+        select.style.color = 'green';
+    } else if (select.value === 'Mauvais') {
+        select.style.color = 'red';
+    } else if (select.value === 'À commander') {
+        select.style.color = 'orange';
+    } else if (select.value === 'Stock') {
+        select.style.color = 'violet';
+    } else {
+        select.style.color = 'black';
+    }
+}
+</script>
+
+<script>
+function handleStockBornes(select) {
+    var champ = document.getElementById('stock_bornes_info');
+    if (!champ) return;
+    if (select.value === 'Stock') {
+        champ.style.display = '';
+        champ.focus();
+    } else {
+        champ.style.display = 'none';
+        champ.value = '';
+    }
+}
+</script>
+
+<script>
+function handleCommanderPlanchette(select) {
+    const textarea = document.getElementById('piece_commander');
+    if (!textarea) return;
+    let contenu = textarea.value.split(',').map(x => x.trim()).filter(x => x.length > 0);
+    const index = contenu.indexOf('Planchette');
+    if (select.value === 'À commander') {
+        if (index === -1) contenu.push('Planchette');
+    } else {
+        if (index !== -1) contenu.splice(index, 1);
+    }
+    textarea.value = contenu.join(', ');
+}
+function handleStockPlanchette(select) {
+    var champ = document.getElementById('stock_Planchette_info');
+    if (!champ) return;
+    if (select.value === 'Stock') {
+        champ.style.display = '';
+        champ.focus();
+    } else {
+        champ.style.display = 'none';
+        champ.value = '';
+    }
+}
+</script>
+
+<script>
+function setPlanchetteColor(select) {
+    if (select.value === 'Bon') {
+        select.style.color = 'green';
+    } else if (select.value === 'Mauvais') {
+        select.style.color = 'red';
+    } else if (select.value === 'À commander') {
+        select.style.color = 'orange';
+    } else if (select.value === 'Stock') {
+        select.style.color = 'violet';
+    } else {
+        select.style.color = 'black';
+    }
+}
+function setCossesColor(select) {
+    if (select.value === 'Bon') {
+        select.style.color = 'green';
+    } else if (select.value === 'Mauvais') {
+        select.style.color = 'red';
+    } else if (select.value === 'À commander') {
+        select.style.color = 'orange';
+    } else if (select.value === 'Stock') {
+        select.style.color = 'violet';
+    } else {
+        select.style.color = 'black';
+    }
+}
+function setCapotColor(select) {
+    if (select.value === 'Bon') {
+        select.style.color = 'green';
+    } else if (select.value === 'Mauvais') {
+        select.style.color = 'red';
+    } else if (select.value === 'À commander') {
+        select.style.color = 'orange';
+    } else if (select.value === 'Stock') {
+        select.style.color = 'violet';
+    } else {
+        select.style.color = 'black';
+    }
+}
+function setVentilateurColor(select) {
+    if (select.value === 'Bon') {
+        select.style.color = 'green';
+    } else if (select.value === 'Mauvais') {
+        select.style.color = 'red';
+    } else if (select.value === 'À commander') {
+        select.style.color = 'orange';
+    } else if (select.value === 'Stock') {
+        select.style.color = 'violet';
+    } else {
+        select.style.color = 'black';
+    }
+}
+</script>
+
+<script>
+function handleCommanderCosses(select) {
+    const textarea = document.getElementById('piece_commander');
+    if (!textarea) return;
+    let contenu = textarea.value.split(',').map(x => x.trim()).filter(x => x.length > 0);
+    const index = contenu.indexOf('Cosses');
+    if (select.value === 'À commander') {
+        if (index === -1) contenu.push('Cosses');
+    } else {
+        if (index !== -1) contenu.splice(index, 1);
+    }
+    textarea.value = contenu.join(', ');
+}
+function handleStockCosses(select) {
+    var champ = document.getElementById('stock_cosses_info');
+    if (!champ) return;
+    if (select.value === 'Stock') {
+        champ.style.display = '';
+        champ.focus();
+    } else {
+        champ.style.display = 'none';
+        champ.value = '';
+    }
+}
+function handleCommanderCapot(select) {
+    const textarea = document.getElementById('piece_commander');
+    if (!textarea) return;
+    let contenu = textarea.value.split(',').map(x => x.trim()).filter(x => x.length > 0);
+    const index = contenu.indexOf('Capot ventilateur');
+    if (select.value === 'À commander') {
+        if (index === -1) contenu.push('Capot ventilateur');
+    } else {
+        if (index !== -1) contenu.splice(index, 1);
+    }
+    textarea.value = contenu.join(', ');
+}
+function handleStockCapot(select) {
+    var champ = document.getElementById('stock_capot_info');
+    if (!champ) return;
+    if (select.value === 'Stock') {
+        champ.style.display = '';
+        champ.focus();
+    } else {
+        champ.style.display = 'none';
+        champ.value = '';
+    }
+}
+function handleCommanderVentilateur(select) {
+    const textarea = document.getElementById('piece_commander');
+    if (!textarea) return;
+    let contenu = textarea.value.split(',').map(x => x.trim()).filter(x => x.length > 0);
+    const index = contenu.indexOf('Ventilateur');
+    if (select.value === 'À commander') {
+        if (index === -1) contenu.push('Ventilateur');
+    } else {
+        if (index !== -1) contenu.splice(index, 1);
+    }
+    textarea.value = contenu.join(', ');
+}
+function handleStockVentilateur(select) {
+    var champ = document.getElementById('stock_ventilateur_info');
+    if (!champ) return;
+    if (select.value === 'Stock') {
+        champ.style.display = '';
+        champ.focus();
+    } else {
+        champ.style.display = 'none';
+        champ.value = '';
+    }
+}
+</script>
+    </div>
+
+    <h2>OBSERVATIONS</h2>
+    <div class="section">
+        <div style="display: flex; align-items: center; gap: 30px;">
+            <div style="display: flex; flex-direction: column; flex:1;">
+                <label for="Roulement AV">Roulement AV</label>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="text" id="Roulement AV" style="flex:1;" placeholder="Roulement AV">
+                    <input type="checkbox" id="a_commander1" style="width:auto; margin-left:10px;">
+                    <label for="a_commander rltav" style="margin:0;">À commander</label>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; flex:1;">
+                <label for="Roulement AR">Roulement AR</label>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="text" id="Roulement AR" style="flex:1;" placeholder="Roulements AR">
+                    <input type="checkbox" id="a_commander2" style="width:auto; margin-left:10px;">
+                    <label for="a_commander rltar" style="margin:0;">À commander</label>
+                </div>
+            </div>
+        </div>
+            <div style="display: flex; align-items: center; gap: 30px;">
+            <div style="display: flex; flex-direction: column; flex:1;">
+                <label for="Joint AV">Joint AV</label>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="text" id="Joint AV" style="flex:1;" placeholder="Joint AV">
+                    <input type="checkbox" id="a_commander3" style="width:auto; margin-left:10px;">
+                    <label for="a_commander jtav" style="margin:0;">À commander</label>
+                </div>
+            </div>
+
+            <div style="display: flex; flex-direction: column; flex:1;">
+                <label for="Joint AR">Joint AR</label>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <input type="text" id="Joint AR" style="flex:1;" placeholder="Joint AR">
+                    <input type="checkbox" id="a_commander4" style="width:auto; margin-left:10px;">
+                    <label for="a_commander jtar" style="margin:0;">À commander</label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <h2>CONTRÔLE MECANIQUES</h2>
+    <div class="section" id="controle-mecaniques-container">
+    
+
+        <!--controles meca flasque AV-->
+        <div class="ligne-meca-flasqueAV" style="display: flex; gap: 10px; align-items: flex-end;">
+            <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+                <span>flasque AV</span>
+            </div>
+            <div style="flex:1;">
+                <label for="alesage">Diamètre</label>
+                <input type="text" id="alesageAV" class="alesageAV" name="alesage_porteeAV">
+            </div>
+            <div style="flex:1;">
+                <label for="tolerance-alesageAV">Tolérance</label>
+                <input type="text" id="tolerance-alesageAV" class="tolerance-alesageAV" name="tolerance_alesageAV">
+            </div>
+            <div style="flex:1;">
+                <label for="mesure-alesageAV">Mesure</label>
+                <input type="number" id="mesure-alesageAV" class="mesure-alesageAV" name="mesure_alesageAV" step="0.001" min="0">
+            </div>
+            <div style="flex:1;">
+                <label for="etatmeca">Etat</label>
+                <select id="etatmeca" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+                    <option value="" selected disabled>-- Sélectionner --</option>
+                    <option value="Bon" style="color:green">Bon</option>
+                    <option value="Mauvais" style="color:red">Mauvais</option>
+                </select>
+            </div>
+            <button type="button" id="annuler">X</button>
+        </div>
+        <script>
+        // Remplissage automatique de alesageAV et de la tolérance
+        document.getElementById('Roulement AV').addEventListener('input', function() {
+            var ref = this.value.trim();
+            var alesage = document.getElementById('alesageAV');
+            if (ref) {
+                alesage.value = ref;
+                // Déclenche l'événement input pour mettre à jour la tolérance
+                alesage.dispatchEvent(new Event('input'));
+            }
+        });
+        </script>
+        
+        <!--controles meca flasque AR-->
+        <div class="ligne-meca-flasqueAR" style="display: flex; gap: 10px; align-items: flex-end;">
+            <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+                <span>flasque AR</span>
+            </div>
+            <div style="flex:1;">
+                <label for="alesage">Diamètre</label>
+                <input type="text" id="alesageAR" class="alesageAR" name="alesage_porteeAR">
+            </div>
+            <div style="flex:1;">
+                <label for="tolerance-alesageAR">Tolérance</label>
+                <input type="text" id="tolerance-alesageAR" class="tolerance-alesageAR" name="tolerance_alesageAR">
+            </div>
+            <div style="flex:1;">
+                <label for="mesure-alesageAR">Mesure</label>
+                <input type="number" id="mesure-alesageAR" class="mesure-alesageAR" name="mesure_alesageAR" step="0.001" min="0">
+            </div>
+            <div style="flex:1;">
+                <label for="etatmeca">Etat</label>
+                <select id="etatmeca" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+                    <option value="" selected disabled>-- Sélectionner --</option>
+                    <option value="Bon" style="color:green">Bon</option>
+                    <option value="Mauvais" style="color:red">Mauvais</option>
+                </select>
+            </div>
+            <button type="button" id="annuler">X</button>
+        </div>
+        <script>
+            // Remplissage automatique de alesageAR et de la tolérance
+            document.getElementById('Roulement AR').addEventListener('input', function() {
+                var ref = this.value.trim();
+                var alesage = document.getElementById('alesageAR');
+                if (ref) {
+                    alesage.value = ref;
+                    // Déclenche l'événement input pour mettre à jour la tolérance
+                    alesage.dispatchEvent(new Event('input'));
+                }
+            });
+        </script>
+
+<!-- contrôle meca portée  rlmt AV -->
+<div class="ligne-meca-porteeAV" style="display: flex; gap: 10px; align-items: flex-end;">
+    <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+        <span>portée  rlmt AV</span>
+    </div>
+    <div style="flex:1;">
+        <label>Diamètre</label>
+        <input type="text" id="porteeAV" class="porteeAV" name="porteeAV">
+    </div>
+    <div style="flex:1;">
+        <label>Tolérance</label>
+        <input type="text" id="tolerance-porteeAV" class="tolerance-porteeAV" name="tolerance_porteeAV">
+    </div>
+    <div style="flex:1;">
+        <label>Mesure</label>
+        <input type="number" id="mesure-porteeAV" class="mesure-porteeAV" name="mesure_porteeAV" step="0.001" min="0">
+    </div>
+    <div style="flex:1;">
+        <label>Etat</label>
+        <select class="etat-porteeAV" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+            <option value="" selected disabled>-- Sélectionner --</option>
+            <option value="Bon" style="color:green">Bon</option>
+            <option value="Mauvais" style="color:red">Mauvais</option>
+        </select>
+    </div>
+    <button type="button" class="annuler-porteeAV">X</button>
+</div>
+
+<!-- contrôle meca portée  rlmt AR -->
+<div class="ligne-meca-porteeAR" style="display: flex; gap: 10px; align-items: flex-end;">
+    <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+        <span>portée  rlmt AR</span>
+    </div>
+    <div style="flex:1;">
+        <label>Diamètre</label>
+        <input type="text" id="porteeAR" class="porteeAR" name="porteeAR">
+    </div>
+    <div style="flex:1;">
+        <label>Tolérance</label>
+        <input type="text" id="tolerance-porteeAR" class="tolerance-porteeAR" name="tolerance_porteeAR">
+    </div>
+    <div style="flex:1;">
+        <label>Mesure</label>
+        <input type="number" id="mesure-porteeAR" class="mesure-porteeAR" name="mesure_porteeAR" step="0.001" min="0">
+    </div>
+    <div style="flex:1;">
+        <label>Etat</label>
+        <select class="etat-porteeAR" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+            <option value="" selected disabled>-- Sélectionner --</option>
+            <option value="Bon" style="color:green">Bon</option>
+            <option value="Mauvais" style="color:red">Mauvais</option>
+        </select>
+    </div>
+    <button type="button" class="annuler-porteeAR">X</button>
+</div>
+
+<!-- contrôle meca portée  joint AV -->
+<div class="ligne-meca-jointAV" style="display: flex; gap: 10px; align-items: flex-end;">
+    <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+        <span>portée  joint AV</span>
+    </div>
+    <div style="flex:1;">
+        <label>Diamètre</label>
+        <input type="text" id="alesage-jointAV" class="alesage-jointAV" name="alesage_jointAV">
+    </div>
+    <div style="flex:1;">
+        <label>Tolérance</label>
+        <input type="text" id="tolerance-alesage-jointAV" class="tolerance-jointAV" name="tolerance_jointAV">
+    </div>
+    <div style="flex:1;">
+        <label>Mesure</label>
+        <input type="number" class="mesure-jointAV" name="mesure_jointAV" step="0.001" min="-0.400">
+    </div>
+    <div style="flex:1;">
+        <label>Etat</label>
+        <select class="etat-jointAV" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+            <option value="" selected disabled>-- Sélectionner --</option>
+            <option value="Bon" style="color:green">Bon</option>
+            <option value="Mauvais" style="color:red">Mauvais</option>
+        </select>
+    </div>
+    <button type="button" class="annuler-jointAV">X</button>
+</div>
+
+<script>
+    // Calcul et affichage de la tolérance alesage joint AV
+document.getElementById('alesage-jointAV').addEventListener('input', function() { 
+    const val = parseFloat(this.value.replace(',', '.'));
+    const toleranceInput = document.getElementById('tolerance-alesage-jointAV');
+                if (!isNaN(val) && val >= 0 && val <= 3) {
+                    toleranceInput.value = '-0.060 à 0';
+                } else if (!isNaN(val) && val > 3 && val <= 6) {
+                    toleranceInput.value = '-0.075 à 0';
+                } else if (!isNaN(val) && val > 6 && val <= 10) {
+                    toleranceInput.value = '-0.090 à 0';
+                } else if (!isNaN(val) && val > 10 && val <= 18) {
+                    toleranceInput.value = '-0.110 à 0';
+                } else if (!isNaN(val) && val > 18 && val <= 30) {
+                    toleranceInput.value = '-0.130 à 0';
+                } else if (!isNaN(val) && val > 30 && val <= 50) {
+                    toleranceInput.value = '-0.160 à 0';
+                } else if (!isNaN(val) && val > 50 && val <= 80) {
+                    toleranceInput.value = '-0.190 à 0';
+                } else if (!isNaN(val) && val > 80 && val <= 120) {
+                    toleranceInput.value = '-0.220 à 0';
+                } else if (!isNaN(val) && val > 120 && val <= 180) {
+                    toleranceInput.value = '-0.250 à 0';
+                } else if (!isNaN(val) && val > 180 && val <= 250) {
+                    toleranceInput.value = '-0.290 à 0';
+                } else if (!isNaN(val) && val > 250 && val <= 315) {
+                    toleranceInput.value = '-0.320 à 0';
+                } else if (!isNaN(val) && val > 315 && val <= 400) {
+                    toleranceInput.value = '-0.360 à 0';
+                } else if (!isNaN(val) && val > 400 && val <= 500) {
+                    toleranceInput.value = '-0.400 à 0';
+                } else {
+                    toleranceInput.value = '';
+                }
+});
+</script>
+
+
+<!-- contrôle meca portée  joint AR -->
+<div class="ligne-meca-jointAR" style="display: flex; gap: 10px; align-items: flex-end;">
+    <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+        <span>portée  joint AR</span>
+    </div>
+    <div style="flex:1;">
+        <label>Diamètre</label>
+        <input type="text" id="alesage-jointAR" class="alesage-jointAR" name="alesage_jointAR">
+    </div>
+    <div style="flex:1;">
+        <label>Tolérance</label>
+        <input type="text" id="tolerance-alesage-jointAR" class="tolerance-alesage-jointAR" name="tolerance_jointAR">
+    </div>
+    <div style="flex:1;">
+        <label>Mesure</label>
+        <input type="number"  id="mesure-jointAR" class="mesure-jointAR" name="mesure_jointAR" step="0.001" min="-0.400">
+    </div>
+    <div style="flex:1;">
+        <label>Etat</label>
+        <select class="etat-jointAR" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+            <option value="" selected disabled>-- Sélectionner --</option>
+            <option value="Bon" style="color:green">Bon</option>
+            <option value="Mauvais" style="color:red">Mauvais</option>
+        </select>
+    </div>
+    <button type="button" class="annuler-jointAR">X</button>
+</div>
+
+<script>
+    // Calcul et affichage de la tolérance alesage joint AR
+document.getElementById('alesage-jointAR').addEventListener('input', function() { 
+    const val = parseFloat(this.value.replace(',', '.'));
+    const toleranceInput = document.getElementById('tolerance-alesage-jointAR');
+                if (!isNaN(val) && val >= 0 && val <= 3) {
+                    toleranceInput.value = '-0.060 à 0';
+                } else if (!isNaN(val) && val > 3 && val <= 6) {
+                    toleranceInput.value = '-0.075 à 0';
+                } else if (!isNaN(val) && val > 6 && val <= 10) {
+                    toleranceInput.value = '-0.090 à 0';
+                } else if (!isNaN(val) && val > 10 && val <= 18) {
+                    toleranceInput.value = '-0.110 à 0';
+                } else if (!isNaN(val) && val > 18 && val <= 30) {
+                    toleranceInput.value = '-0.130 à 0';
+                } else if (!isNaN(val) && val > 30 && val <= 50) {
+                    toleranceInput.value = '-0.160 à 0';
+                } else if (!isNaN(val) && val > 50 && val <= 80) {
+                    toleranceInput.value = '-0.190 à 0';
+                } else if (!isNaN(val) && val > 80 && val <= 120) {
+                    toleranceInput.value = '-0.220 à 0';
+                } else if (!isNaN(val) && val > 120 && val <= 180) {
+                    toleranceInput.value = '-0.250 à 0';
+                } else if (!isNaN(val) && val > 180 && val <= 250) {
+                    toleranceInput.value = '-0.290 à 0';
+                } else if (!isNaN(val) && val > 250 && val <= 315) {
+                    toleranceInput.value = '-0.320 à 0';
+                } else if (!isNaN(val) && val > 315 && val <= 400) {
+                    toleranceInput.value = '-0.360 à 0';
+                } else if (!isNaN(val) && val > 400 && val <= 500) {
+                    toleranceInput.value = '-0.400 à 0';
+                } else {
+                    toleranceInput.value = '';
+                }
+});
+</script>
+
+<!-- contrôle meca arbre -->
+<div class="ligne-meca-arbre" style="display: flex; gap: 10px; align-items: flex-end;">
+    <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+        <span>arbre</span>
+    </div>
+<div style="flex:1;">
+    <label>alésage</label>
+    <input type="text" id="alesage-arbre" name="alesage-arbre">
+</div>
+<div style="flex:1;">
+    <label>Tolérance alésage</label>
+    <input type="text" class="tolerance-alesage-arbre" id="tolerance-alesage-arbre" name="tolerance_alesage_arbre">
+</div>
+    <div style="flex:1;">
+        <label>Mesure</label>
+        <input type="number" id="mesure-arbre" class="mesure-arbre" name="mesure_arbre" step="0.001" min="0">
+    </div>
+    <div style="flex:1;">
+        <label>Etat</label>
+        <select class="etat-arbre" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+            <option value="" selected disabled>-- Sélectionner --</option>
+            <option value="Bon" style="color:green">Bon</option>
+            <option value="Mauvais" style="color:red">Mauvais</option>
+        </select>
+    </div>
+    <button type="button" class="annuler-arbre">X</button>
+</div>
+    </div>
+
+
+<!--frein--> 
+    <h2 id="frein-title">FREIN</h2>
+    <div class="section" id="frein-container" style="display:none;">
+<script>
+// Affiche ou masque le container frein-container selon la checkbox frein
+document.getElementById('frein').addEventListener('change', function() {
+    var container = document.getElementById('frein-container');
+    var title = document.getElementById('frein-title');
+    var show = this.checked;
+    container.style.display = show ? '' : 'none';
+    title.style.display = show ? '' : 'none';
+});
+// Masquer le titre au chargement si la case n'est pas cochée
+window.addEventListener('DOMContentLoaded', function() {
+    var title = document.getElementById('frein-title');
+    var checkbox = document.getElementById('frein');
+    if (!checkbox.checked) title.style.display = 'none';
+});
+</script>
+        <div class="ligne1-frein" style="display: flex; gap: 10px; align-items: flex-end; margin-bottom:30px;">
+            <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+            </div>
+            <div style="flex:1;">
+                <label>Marque</label>
+            <input type="text" id="marque_frein" name="marque_frein">
+        </div>
+        <div style="flex:1;">
+            <label>Type</label>
+            <input type="text" id="type_frein" name="type_frein">
+        </div>
+        <div style="flex:1;">
+            <label>N° de serie</label>
+            <input type="text" id="n_serie_frein" name="n_serie_frein">
+        </div>
+        <div style="flex:1;">
+            <label>Tension</label>
+            <input type="text" id="tension_frein" name="tension_frein">
+        </div>
+        <div style="flex:1;">
+            <label>Couple</label>
+            <input type="text" id="couple_frein" name="couple_frein">
+        </div>
+        </div>
+    <div class="ligne2-frein" style="display: flex; gap: 10px; align-items: flex-end; margin-bottom:30px;">
+        <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+        </div>
+        <div style="flex:1;">
+            <label>Isolation (MΩ)</label>
+            <input type="text" id="isolement_frein" name="isolement_frein">
+        </div>
+        <div style="flex:1;">
+            <label>Reglage entrefer</label>
+            <input type="text" id="reglage_entrefer_frein" name="reglage_entrefer_frein">
+        </div>
+        <div style="flex:1;">
+            <label>Continuité</label>
+            <select id="Continuité_frein" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Oui" style="color:green">Oui</option>
+                <option value="Non" style="color:red">Non</option>
+            </select>
+        </div>
+        </div>
+        <div class="ligne3-frein" style="display: flex; gap: 10px; align-items: flex-end;">
+        <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+        </div>
+        <div style="flex:1;">
+            <label>Garniture</label>
+            <select id="Garniture_frein" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+            </select>
+        </div>
+        <div style="flex:1;">
+            <label>Cellule</label>
+            <select id="Cellule_frein" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+            </select>
+        </div>
+        <div style="flex:1;">
+            <label>Mecanisme</label>
+            <select id="Mecanisme_frein" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+            </select>
+        </div>
+        <div style="flex:1;">
+            <label>Bobine</label>
+            <select id="Bobine_frein" style="width:100%" onchange="this.style.color=this.value==='Bon'?'green':(this.value==='Mauvais'?'red':'black')">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+            </select>
+        </div>
+    </div>
+    </div>
+    
+<!--codeur-->
+    <h2 id="codeur-title">CODEUR</h2>
+    <div class="section" id="codeur-container" style="display:none;">   
+<script>
+// Affiche ou masque le container codeur-container selon la checkbox codeur
+document.getElementById('codeur').addEventListener('change', function() {
+    var container = document.getElementById('codeur-container');
+    var title = document.getElementById('codeur-title');
+    var show = this.checked;
+    container.style.display = show ? '' : 'none';
+    title.style.display = show ? '' : 'none';
+});
+// Masquer le titre au chargement si la case n'est pas cochée
+window.addEventListener('DOMContentLoaded', function() {
+    var title = document.getElementById('codeur-title');
+    var checkbox = document.getElementById('codeur');
+    if (!checkbox.checked) title.style.display = 'none';
+});
+</script>
+        <div class="ligne-codeur" style="display: flex; gap: 10px; align-items: flex-end; margin-bottom:30px;">
+            <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+            </div>
+            <div style="flex:1;">
+                <label>Marque</label>
+            <input type="text" id="marque_codeur" name="marque_codeur">
+        </div>
+        <div style="flex:1;">
+            <label>Type</label>
+            <input type="text" id="type_codeur" name="type_codeur">
+        </div>
+        <div style="flex:1;">
+            <label>N° de serie</label>
+            <input type="text" id="n_serie_codeur" name="n_serie_codeur">
+        </div>
+        <div style="flex:1;">
+            <label>Tension</label>
+            <input type="text" id="tension_codeur" name="tension_codeur">
+        </div>
+        <div style="flex:1;">
+            <label>Résolution</label>
+            <input type="text" id="resolution_codeur" name="resolution_codeur">
+        </div>
+        </div>
+        <div class="ligne2-codeur" style="display: flex; gap: 10px; align-items: flex-end;">
+        <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+        </div>
+        <div style="flex:1;">
+            <label>Controle des signaux</label>
+            <select id="Controle des signaux_codeur" name="Controle des signaux_codeur">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+                <option value="a faire" style="color: blueviolet;">À faire</option>
+            </select>
+        </div>
+        <div style="flex:1;">
+            <label>Controle Mecanique</label>
+            <select id="Controle Mecanique_codeur" name="Controle Mecanique_codeur">
+                <option value="" selected disabled>-- Sélectionner --</option>
+                <option value="Bon" style="color:green">Bon</option>
+                <option value="Mauvais" style="color:red">Mauvais</option>
+                <option value="a faire" style="color: blueviolet;">À faire</option>
+            </select>
+        </div>
+        </div>
+    </div>
+
+<!--Tachymètre-->
+    <div id="tachymetre-container" class="section" style="display:none;">
+    <h2 id="tachymetre-title">TACHYMETRE</h2>
+        <div style="display: flex; gap: 20px;">
+            <div style="flex: 1;">
+                <label>Marque</label>
+                <input type="text" id="marque_tachymetre" name="marque_tachymetre">
+            </div>
+            <div style="flex: 1;">
+                <label>Type</label>
+                <input type="text" id="type_tachymetre" name="type_tachymetre">
+            </div>
+            <div style="flex: 1;">
+                <label>N° de série</label>
+                <input type="text" id="n_serie_tachymetre" name="n_serie_tachymetre">
+            </div>
+            <div style="flex: 1;">
+                <label>Tension pour 1000 tr/min</label>
+                <input type="text" id="tension_tachymetre" name="tension_tachymetre">
+            </div>
+        </div>
+        <div class="ligne2-tachymetre" style="display: flex; gap: 10px; align-items: flex-end;">
+            <div style="align-self: center; margin-right: 10px; white-space: nowrap;">
+            </div>
+            <div style="flex:1;">
+                <label>Controle des balais</label>
+                <select id="Controle des balais_tachymetre" name="Controle des balais_tachymetre">
+                    <option value="" selected disabled>-- Sélectionner --</option>
+                    <option value="Bon" style="color:green">Bon</option>
+                    <option value="Mauvais" style="color:red">Mauvais</option>
+                    <option value="a faire" style="color: blueviolet;">À faire</option>
+                </select>
+            </div>
+            <div style="flex:1; display: flex; align-items: flex-end; gap: 8px;">
+                <div style="flex:1;">
+                    <label>Controle Mecanique</label>
+                    <select id="Controle Mecanique_tachymetre" name="Controle Mecanique_tachymetre" onchange="document.getElementById('ref-roulements-tachy').style.display = this.value === 'Mauvais' ? 'block' : 'none';">
+                        <option value="" selected disabled>-- Sélectionner --</option>
+                        <option value="Bon" style="color:green">Bon</option>
+                        <option value="Mauvais" style="color:red">Mauvais</option>
+                        <option value="a faire" style="color: blueviolet;">À faire</option>
+                    </select>
+                </div>
+                <input type="text" id="ref-roulements-tachy" name="ref-roulements-tachy" placeholder="Ref des roulements" style="display:none; margin-bottom:2px; width: 160px; min-width: 100px; max-width: 220px;" />
+            </div>
+        </div>
+    </div>
+
+<!--Technicien et date-->
+    <div class="section">
+        <div style="display: flex; align-items: center; gap: 20px;">
+            <div style="flex:1;">
+                <label for="technicien">Nom du technicien</label>
+                <input type="text" id="technicien">
+            </div>
+            <div style="flex:1;">
+                <label for="date_technicien">Date</label>
+                <input type="date" id="date_technicien">
+            </div>
+        </div>
+    </div>
+
+<!--Pièces à commander-->
+    <div class="section">
+        <label>Pièce à commander</label>
+        <textarea id="piece_commander" rows="3" placeholder="Indiquez la pièce à commander"></textarea>
+    </div>
+
+
+<!-- commentaires -->
+<div class="section">
+        <label for="commentaires">Commentaires</label>
+        <textarea id="commentaires" rows="3" placeholder="Indiquez vos commentaires"></textarea>
+</div>
+
+<!-- Bloc dessin libre Reperage -->
+<div class="section">
+    <label for="reperage-canvas">Dessin libre – Reperage</label>
+    <div style="display:flex; align-items:center; gap:20px; margin-bottom:8px; flex-wrap:wrap;">
+        <label for="color-picker">Couleur :</label>
+        <input type="color" id="color-picker" value="#222222" style="width:36px; height:36px; border:none; background:none; cursor:pointer;">
+        <label for="epaisseur-range">Épaisseur :</label>
+        <input type="range" id="epaisseur-range" min="1" max="20" value="2" style="width:100px;">
+        <span id="epaisseur-value">2px</span>
+        <button type="button" id="gomme-btn" style="margin-left:20px;">Gomme</button>
+        
+    <input type="file" id="import-img-input" accept="image/*" style="display:none;">
+    <button type="button" id="import-img-btn">Importer une image</button>
+        <input type="text" id="text-tool-input" placeholder="Texte à insérer" style="width:160px;">
+        <button type="button" id="text-tool-btn">Insérer texte</button>
+        <span id="text-tool-instructions" style="font-size:0.95em;color:#666;display:none;">Cliquez sur le dessin pour placer le texte</span>
+    </div>
+    <canvas id="reperage-canvas" width="900" height="320" style="display:block; width:100%; max-width:900px; height:320px; border:1px solid #888; background:#fff; border-radius:8px; cursor:crosshair; margin:0 auto;"></canvas>
+    <div style="margin-top:8px; text-align:right;">
+        <button type="button" onclick="clearReperageCanvas()">Effacer le dessin</button>
+    </div>
+</div>
+
+<script>
+// Dessin libre sur le canvas Reperage avec couleur, épaisseur, gomme, export PNG, insertion de texte et import d'image
+const canvas = document.getElementById('reperage-canvas');
+const colorPicker = document.getElementById('color-picker');
+const epaisseurRange = document.getElementById('epaisseur-range');
+const epaisseurValue = document.getElementById('epaisseur-value');
+const gommeBtn = document.getElementById('gomme-btn');
+// const exportBtn = document.getElementById('export-btn');
+const textInput = document.getElementById('text-tool-input');
+const textBtn = document.getElementById('text-tool-btn');
+const textInstructions = document.getElementById('text-tool-instructions');
+const importImgBtn = document.getElementById('import-img-btn');
+const importImgInput = document.getElementById('import-img-input');
+if(canvas && colorPicker && epaisseurRange && epaisseurValue && gommeBtn && textInput && textBtn && textInstructions && importImgBtn && importImgInput) {
+    // Import d'image sur le canvas
+    importImgBtn.addEventListener('click', function() {
+        importImgInput.click();
+    });
+    importImgInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if(file) {
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                const img = new window.Image();
+                img.onload = function() {
+                    // Affiche l'image au centre du canvas, taille adaptée
+                    let scale = Math.min(canvas.width / img.width, canvas.height / img.height, 1);
+                    let w = img.width * scale;
+                    let h = img.height * scale;
+                    let x = (canvas.width - w) / 2;
+                    let y = (canvas.height - h) / 2;
+                    ctx.drawImage(img, x, y, w, h);
+                };
+                img.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+        // Réinitialise l'input pour permettre d'importer plusieurs fois la même image
+        e.target.value = '';
+    });
+    const ctx = canvas.getContext('2d');
+    let drawing = false;
+    let color = colorPicker.value;
+    let epaisseur = parseInt(epaisseurRange.value, 10);
+    let gomme = false;
+    let textMode = false;
+    ctx.strokeStyle = color;
+    ctx.lineWidth = epaisseur;
+
+    colorPicker.addEventListener('input', function() {
+        color = this.value;
+        if(!gomme) ctx.strokeStyle = color;
+    });
+    epaisseurRange.addEventListener('input', function() {
+        epaisseur = parseInt(this.value, 10);
+        ctx.lineWidth = epaisseur;
+        epaisseurValue.textContent = epaisseur + 'px';
+    });
+    gommeBtn.addEventListener('click', function() {
+        gomme = !gomme;
+        if(gomme) {
+            ctx.strokeStyle = '#fff';
+            gommeBtn.style.background = '#e0e0e0';
+            gommeBtn.textContent = 'Dessin';
+        } else {
+            ctx.strokeStyle = color;
+            gommeBtn.style.background = '';
+            gommeBtn.textContent = 'Gomme';
+        }
+    });
+
+    textBtn.addEventListener('click', function() {
+        textMode = true;
+        textInstructions.style.display = 'inline';
+        textBtn.disabled = true;
+        gommeBtn.disabled = true;
+    });
+    canvas.addEventListener('mousedown', e => {
+        if(textMode) {
+            const txt = textInput.value;
+            if(txt) {
+                ctx.save();
+                ctx.font = (16 + epaisseur * 1.5) + 'px Arial';
+                ctx.fillStyle = color;
+                ctx.textBaseline = 'top';
+                ctx.fillText(txt, e.offsetX, e.offsetY);
+                ctx.restore();
+            }
+            textMode = false;
+            textInstructions.style.display = 'none';
+            textBtn.disabled = false;
+            gommeBtn.disabled = false;
+            return;
+        }
+        drawing = true;
+        ctx.beginPath();
+        ctx.moveTo(e.offsetX, e.offsetY);
+    });
+    canvas.addEventListener('mousemove', e => {
+        if(drawing && !textMode) {
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.strokeStyle = gomme ? '#fff' : color;
+            ctx.lineWidth = epaisseur;
+            ctx.stroke();
+        }
+    });
+    canvas.addEventListener('mouseup', () => { drawing = false; });
+    canvas.addEventListener('mouseleave', () => { drawing = false; });
+}
+function clearReperageCanvas() {
+    const canvas = document.getElementById('reperage-canvas');
+    if(canvas) {
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+}
+</script>
+
+<script>
+// Gestion de la sélection "Boîte à bornes" pour ajouter/supprimer automatiquement dans la zone de texte
+function handleCommanderBornes(select) {
+    const textarea = document.getElementById('piece_commander');
+    if (!textarea) return;
+    let contenu = textarea.value.split(',').map(x => x.trim()).filter(x => x.length > 0);
+    const index = contenu.indexOf('Boite a bornes');
+    if (select.value === 'À commander') {
+        if (index === -1) contenu.push('Boite a bornes');
+    } else {
+        if (index !== -1) contenu.splice(index, 1);
+    }
+    textarea.value = contenu.join(', ');
+}
+</script>
+    </div>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #ffffff;
+}
+  h1 {    
+    color: #00a349;
+  }
+  h2, h3 {    
+    color: #000000;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+  }
+  td, th {
+    border: 1px solid #ccc;
+    padding: 8px;
+  }
+  .section {
+    margin-bottom: 30px;
+  }
+        /* Bouton flottant pour sauvegarder le devis */
+        .btn-flottant {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            padding: 8px 16px;
+            font-size: 1em;
+            background: #27ae60;
+            color: #fff;
+        }
+        .btn-flottant:hover {
+            background: #219150;
+        }
+    </style>
+
+
+
+<div class="btn-bottom-right">
+    <button type="button" id="creer-pdf" onclick="creerPDF()" style="background:#3498db;color:white;padding:12px 28px;border:none;border-radius:4px;box-shadow:0 4px 12px rgba(0,0,0,0.15);font-size:1.1em;">Créer PDF</button>
+</div>
+
+
+<!-- Scripts globaux (verrouillage, sauvegarde auto, etc.) -->
+<script>
+
+
+// Gestion des cases à cocher pour pièces à commander
+function gestionPieceCommander(checkboxId, inputId, prefix) {
+    document.getElementById(checkboxId).addEventListener('change', function() {
+        const textarea = document.getElementById('piece_commander');
+        const val = document.getElementById(inputId).value;
+        let values = textarea.value ? textarea.value.split(',').map(v => v.trim()) : [];
+        if (this.checked) {
+            const prefixValue = val ? `${prefix} ${val}` : '';
+            if (prefixValue && !values.includes(prefixValue)) {
+                values.push(prefixValue);
+            }
+        } else {
+            values = values.filter(v => v !== `${prefix} ${val}`);
+        }
+        textarea.value = values.join(' et ');
+    });
+}
+gestionPieceCommander('a_commander1', 'Roulement AV', 'Roulement');
+gestionPieceCommander('a_commander2', 'Roulement AR', 'Roulement');
+gestionPieceCommander('a_commander3', 'Joint AV', 'Joint');
+gestionPieceCommander('a_commander4', 'Joint AR', 'Joint');
+
+// Remplissage automatique du champ affaire et sauvegarde/restauration auto
+window.addEventListener('DOMContentLoaded', function() {
+    const affaire = document.getElementById('affaire');
+    if (affaire) {
+        const path = window.location.pathname;
+        const folders = path.split('/');
+        const folderName = folders.length > 2 ? folders[folders.length - 2] : '';
+        affaire.value = folderName;
+    }
+    function getStorageKey() {
+        return 'form_moteur_' + (affaire ? affaire.value.trim() : 'default');
+    }
+    const saved = localStorage.getItem(getStorageKey());
+    if (saved) {
+        const data = JSON.parse(saved);
+        document.querySelectorAll('input, textarea, select').forEach(function(field) {
+            if (data.hasOwnProperty(field.id)) {
+                if (field.type === "checkbox") {
+                    field.checked = data[field.id];
+                } else {
+                    field.value = data[field.id];
+                }
+            }
+        });
+    }
+    document.querySelectorAll('input, textarea, select').forEach(function(el) {
+        el.addEventListener('input', function() {
+            let data = {};
+            document.querySelectorAll('input, textarea, select').forEach(function(field) {
+                if (field.type === "checkbox") {
+                    data[field.id] = field.checked;
+                } else {
+                    data[field.id] = field.value;
+                }
+            });
+            localStorage.setItem(getStorageKey(), JSON.stringify(data));
+        });
+    });
+});
+</script>
+
+<!-- Ce script ne remet à zéro que le champ "Etat" de la ligne du bouton X cliqué -->
+<script>
+document.querySelectorAll('button[id="annuler"]').forEach(function(btn) {
+  btn.addEventListener('click', function() {
+    // Cherche le select "Etat" dans la même ligne (div parent)
+    const parentDiv = btn.closest('div[style*="display: flex"]');
+    if (!parentDiv) return;
+    const selectEtat = parentDiv.querySelector('select');
+    if (selectEtat) {
+      selectEtat.value = "";
+      selectEtat.style.color = "black";
+    }
+  });
+});
+</script>
+
+<script>
+// Gestion dynamique flasque AR
+document.querySelectorAll('.ligne-meca-flasqueAR').forEach(function(ligne) {
+    const alesage = ligne.querySelector('input[type="text"]');
+    const mesure = ligne.querySelector('input[type="number"]');
+    const etat = ligne.querySelector('select');
+    const btnAnnuler = ligne.querySelector('button');
+
+    function updateColor() {
+        if (etat.value === 'Bon') {
+            etat.style.color = 'green';
+        } else if (etat.value === 'Mauvais') {
+            etat.style.color = 'red';
+        } else {
+            etat.style.color = 'black';
+        }
+    }
+
+    function updateEtatFromMesure() {
+        const val = parseFloat(mesure.value.replace(',', '.'));
+        const ales = parseFloat(alesage.value.replace(',', '.'));
+        let min = null, max = null;
+        if (!isNaN(ales)) {
+            if (ales >= 0 && ales < 3) {
+                min = 0;
+                max = 0.010;
+            } else if (ales >= 3 && ales <= 6) {
+                min = 0;
+                max = 0.012;
+            } else if (ales > 6 && ales <= 10) {
+                min = 0;
+                max = 0.015;
+            } else if (ales > 10 && ales <= 18) {
+                min = 0;
+                max = 0.018;
+            } else if (ales > 18 && ales <= 30) {
+                min = 0;
+                max = 0.021;
+            } else if (ales > 30 && ales <= 50) {
+                min = 0;
+                max = 0.025;
+            } else if (ales > 50 && ales <= 80) {
+                min = 0;
+                max = 0.030;
+            } else if (ales > 80 && ales <= 120) {
+                min = 0;
+                max = 0.035;
+            } else if (ales > 120 && ales <= 180) {
+                min = 0;
+                max = 0.040;
+            } else if (ales > 180 && ales <= 250) {
+                min = 0;
+                max = 0.046;
+            } else if (ales > 250 && ales <= 315) {
+                min = 0;
+                max = 0.052;
+            } else if (ales > 315 && ales <= 400) {
+                min = 0;
+                max = 0.057;
+            } else if (ales > 400 && ales <= 500) {
+                min = 0;
+                max = 0.063;
+            }
+        }
+        if (!isNaN(val) && min !== null && max !== null) {
+            etat.value = (val >= min && val <= max) ? 'Bon' : 'Mauvais';
+        } else {
+            etat.value = "";
+        }
+        updateColor();
+    }
+    // Ajoute les écouteurs d'événements du bouton Annuler
+    if (etat) etat.addEventListener('change', updateColor);
+    if (mesure) mesure.addEventListener('input', updateEtatFromMesure);
+    if (alesage) alesage.addEventListener('input', updateEtatFromMesure);
+    if (btnAnnuler) btnAnnuler.addEventListener('click', function() {
+        if (etat) etat.value = "";
+        if (mesure) mesure.value = "";
+        if (alesage) alesage.value = "";
+        updateColor();
+    });
+
+    updateColor();
+});
+</script>
+
+<script>
+// Gestion dynamique flasque AV
+document.querySelectorAll('.ligne-meca-flasqueAV').forEach(function(ligne) {
+    const alesage = ligne.querySelector('input[type="text"]');
+    const mesure = ligne.querySelector('input[type="number"]');
+    const etat = ligne.querySelector('select');
+    const btnAnnuler = ligne.querySelector('button');
+
+    function updateColor() {
+        if (etat.value === 'Bon') {
+            etat.style.color = 'green';
+        } else if (etat.value === 'Mauvais') {
+            etat.style.color = 'red';
+        } else {
+            etat.style.color = 'black';
+        }
+    }
+
+    function updateEtatFromMesure() {
+        const val = parseFloat(mesure.value.replace(',', '.'));
+        const ales = parseFloat(alesage.value.replace(',', '.'));
+        let min = null, max = null;
+        if (!isNaN(ales)) {
+            if (ales >= 0 && ales < 3) {
+                min = 0;
+                max = 0.010;
+            } else if (ales >= 3 && ales <= 6) {
+                min = 0;
+                max = 0.012;
+            } else if (ales > 6 && ales <= 10) {
+                min = 0;
+                max = 0.015;
+            } else if (ales > 10 && ales <= 18) {
+                min = 0;
+                max = 0.018;
+            } else if (ales > 18 && ales <= 30) {
+                min = 0;
+                max = 0.021;
+            } else if (ales > 30 && ales <= 50) {
+                min = 0;
+                max = 0.025;
+            } else if (ales > 50 && ales <= 80) {
+                min = 0;
+                max = 0.030;
+            } else if (ales > 80 && ales <= 120) {
+                min = 0;
+                max = 0.035;
+            } else if (ales > 120 && ales <= 180) {
+                min = 0;
+                max = 0.040;
+            } else if (ales > 180 && ales <= 250) {
+                min = 0;
+                max = 0.046;
+            } else if (ales > 250 && ales <= 315) {
+                min = 0;
+                max = 0.052;
+            } else if (ales > 315 && ales <= 400) {
+                min = 0;
+                max = 0.057;
+            } else if (ales > 400 && ales <= 500) {
+                min = 0;
+                max = 0.063;
+            }
+        }
+        if (!isNaN(val) && min !== null && max !== null) {
+            etat.value = (val >= min && val <= max) ? 'Bon' : 'Mauvais';
+        } else {
+            etat.value = "";
+        }
+        updateColor();
+    }
+
+    if (etat) etat.addEventListener('change', updateColor);
+    if (mesure) mesure.addEventListener('input', updateEtatFromMesure);
+    if (alesage) alesage.addEventListener('input', updateEtatFromMesure);
+    if (btnAnnuler) btnAnnuler.addEventListener('click', function() {
+        etat.value = "";
+        updateColor();
+    });
+
+    updateColor();
+});
+</script>
+
+<script>
+// Gestion dynamique portée  rlmt AV
+document.querySelectorAll('.ligne-meca-porteeAV').forEach(function(ligne) {
+    const alesage = ligne.querySelector('input[type="text"]');
+    const mesure = ligne.querySelector('input[type="number"]');
+    const etat = ligne.querySelector('select');
+    const btnAnnuler = ligne.querySelector('button');
+
+    function updateColor() {
+        if (etat.value === 'Bon') {
+            etat.style.color = 'green';
+        } else if (etat.value === 'Mauvais') {
+            etat.style.color = 'red';
+        } else {
+            etat.style.color = 'black';
+        }
+    }
+
+    function updateEtatFromMesure() {
+        const val = parseFloat(mesure.value.replace(',', '.'));
+        const ales = parseFloat(alesage.value.replace(',', '.'));
+        let min = null, max = null;
+        if (!isNaN(ales)) {
+            if (ales >= 0 && ales < 3) {
+                min = 0.002;
+                max = 0.006;
+            } else if (ales >= 3 && ales <= 6) {
+                min = 0.004;
+                max = 0.009;
+            } else if (ales > 6 && ales <= 10) {
+                min = 0.006;
+                max = 0.012;
+            } else if (ales > 10 && ales <= 18) {
+                min = 0.007;
+                max = 0.015;
+            } else if (ales > 18 && ales <= 30) {
+                min = 0.008;
+                max = 0.017;
+            } else if (ales > 30 && ales <= 50) {
+                min = 0.009;
+                max = 0.020;
+            } else if (ales > 50 && ales <= 80) {
+                min = 0.011;
+                max = 0.024;
+            } else if (ales > 80 && ales <= 120) {
+                min = 0.013;
+                max = 0.028;
+            } else if (ales > 120 && ales <= 180) {
+                min = 0.015;
+                max = 0.033;
+            } else if (ales > 180 && ales <= 250) {
+                min = 0.017;
+                max = 0.037;
+            } else if (ales > 250 && ales <= 315) {
+                min = 0.020;
+                max = 0.043;
+            } else if (ales > 315 && ales <= 400) {
+                min = 0.021;
+                max = 0.046;
+            } else if (ales > 400 && ales <= 500) {
+                min = 0.023;
+                max = 0.050;
+            }
+        }
+        if (!isNaN(val) && min !== null && max !== null) {
+            etat.value = (val >= min && val <= max) ? 'Bon' : 'Mauvais';
+        } else {
+            etat.value = "";
+        }
+        updateColor();
+    }
+
+    if (etat) etat.addEventListener('change', updateColor);
+    if (mesure) mesure.addEventListener('input', updateEtatFromMesure);
+    if (alesage) alesage.addEventListener('input', updateEtatFromMesure);
+    if (btnAnnuler) btnAnnuler.addEventListener('click', function() {
+        etat.value = "";
+        updateColor();
+    });
+
+    updateColor();
+});
+</script>
+
+<script>
+// Gestion dynamique portée  rlmt AR
+document.querySelectorAll('.ligne-meca-porteeAR').forEach(function(ligne) {
+    const alesage = ligne.querySelector('input[type="text"]');
+    const mesure = ligne.querySelector('input[type="number"]');
+    const etat = ligne.querySelector('select');
+    const btnAnnuler = ligne.querySelector('button');
+
+    function updateColor() {
+        if (etat.value === 'Bon') {
+            etat.style.color = 'green';
+        } else if (etat.value === 'Mauvais') {
+            etat.style.color = 'red';
+        } else {
+            etat.style.color = 'black';
+        }
+    }
+
+    function updateEtatFromMesure() {
+        const val = parseFloat(mesure.value.replace(',', '.'));
+        const ales = parseFloat(alesage.value.replace(',', '.'));
+        let min = null, max = null;
+        if (!isNaN(ales)) {
+            if (ales >= 0 && ales < 3) {
+                min = 0.002;
+                max = 0.006;
+            } else if (ales >= 3 && ales <= 6) {
+                min = 0.004;
+                max = 0.009;
+            } else if (ales > 6 && ales <= 10) {
+                min = 0.006;
+                max = 0.012;
+            } else if (ales > 10 && ales <= 18) {
+                min = 0.007;
+                max = 0.015;
+            } else if (ales > 18 && ales <= 30) {
+                min = 0.008;
+                max = 0.017;
+            } else if (ales > 30 && ales <= 50) {
+                min = 0.009;
+                max = 0.020;
+            } else if (ales > 50 && ales <= 80) {
+                min = 0.011;
+                max = 0.024;
+            } else if (ales > 80 && ales <= 120) {
+                min = 0.013;
+                max = 0.028;
+            } else if (ales > 120 && ales <= 180) {
+                min = 0.015;
+                max = 0.033;
+            } else if (ales > 180 && ales <= 250) {
+                min = 0.017;
+                max = 0.037;
+            } else if (ales > 250 && ales <= 315) {
+                min = 0.020;
+                max = 0.043;
+            } else if (ales > 315 && ales <= 400) {
+                min = 0.021;
+                max = 0.046;
+            } else if (ales > 400 && ales <= 500) {
+                min = 0.023;
+                max = 0.050;
+            }
+        }
+        if (!isNaN(val) && min !== null && max !== null) {
+            etat.value = (val >= min && val <= max) ? 'Bon' : 'Mauvais';
+        } else {
+            etat.value = "";
+        }
+        updateColor();
+    }
+
+    if (etat) etat.addEventListener('change', updateColor);
+    if (mesure) mesure.addEventListener('input', updateEtatFromMesure);
+    if (alesage) alesage.addEventListener('input', updateEtatFromMesure);
+    if (btnAnnuler) btnAnnuler.addEventListener('click', function() {
+        etat.value = "";
+        updateColor();
+    });
+
+    updateColor();
+});
+</script>
+
+<script>
+// Gestion dynamique portée  joint AV
+document.querySelectorAll('.ligne-meca-jointAV').forEach(function(ligne) {
+    const alesage = ligne.querySelector('input[type="text"]');
+    const mesure = ligne.querySelector('input[type="number"]');
+    const etat = ligne.querySelector('select');
+    const btnAnnuler = ligne.querySelector('button');
+
+    function updateColor() {
+        if (etat.value === 'Bon') {
+            etat.style.color = 'green';
+        } else if (etat.value === 'Mauvais') {
+            etat.style.color = 'red';
+        } else {
+            etat.style.color = 'black';
+        }
+    }
+
+    function updateEtatFromMesure() {
+        const val = parseFloat(mesure.value.replace(',', '.'));
+        const ales = parseFloat(alesage.value.replace(',', '.'));
+        let min = null, max = null;
+        if (!isNaN(ales)) {
+            if (ales >= 0 && ales < 3) {
+                min = -0.060;
+                max = 0;
+            } else if (ales >= 3 && ales <= 6) {
+                min = -0.075;
+                max = 0;
+            } else if (ales > 6 && ales <= 10) {
+                min = -0.090;
+                max = 0;
+            } else if (ales > 10 && ales <= 18) {
+                min = -0.110;
+                max = 0;
+            } else if (ales > 18 && ales <= 30) {
+                min = -0.130;
+                max = 0;
+            } else if (ales > 30 && ales <= 50) {
+                min = -0.160;
+                max = 0;
+            } else if (ales > 50 && ales <= 80) {
+                min = -0.190;
+                max = 0;
+            } else if (ales > 80 && ales <= 120) {
+                min = -0.220;
+                max = 0;
+            } else if (ales > 120 && ales <= 180) {
+                min = -0.250;
+                max = 0;
+            } else if (ales > 180 && ales <= 250) {
+                min = -0.290;
+                max = 0;
+            } else if (ales > 250 && ales <= 315) {
+                min = -0.320;
+                max = 0;
+            } else if (ales > 315 && ales <= 400) {
+                min = -0.360;
+                max = 0;
+            } else if (ales > 400 && ales <= 500) {
+                min = -0.400;
+                max = 0;
+            }
+        }
+        if (!isNaN(val) && min !== null && max !== null) {
+            etat.value = (val >= min && val <= max) ? 'Bon' : 'Mauvais';
+        } else {
+            etat.value = "";
+        }
+        updateColor();
+    }
+
+    if (etat) etat.addEventListener('change', updateColor);
+    if (mesure) mesure.addEventListener('input', updateEtatFromMesure);
+    if (alesage) alesage.addEventListener('input', updateEtatFromMesure);
+    if (btnAnnuler) btnAnnuler.addEventListener('click', function() {
+        etat.value = "";
+        updateColor();
+    });
+
+    updateColor();
+});
+</script>
+
+<script>
+// Gestion dynamique portée  joint AR (a finir)
+document.querySelectorAll('.ligne-meca-jointAR').forEach(function(ligne) {
+    const alesage = ligne.querySelector('input[type="text"]');
+    const mesure = ligne.querySelector('input[type="number"]');
+    const etat = ligne.querySelector('select');
+    const btnAnnuler = ligne.querySelector('button');
+
+    function updateColor() {
+        if (etat.value === 'Bon') {
+            etat.style.color = 'green';
+        } else if (etat.value === 'Mauvais') {
+            etat.style.color = 'red';
+        } else {
+            etat.style.color = 'black';
+        }
+    }
+
+    function updateEtatFromMesure() {
+        const val = parseFloat(mesure.value.replace(',', '.'));
+        const ales = parseFloat(alesage.value.replace(',', '.'));
+        let min = null, max = null;
+          if (!isNaN(ales)) {
+            if (ales >= 0 && ales < 3) {
+                min = -0.060;
+                max = 0;
+            } else if (ales >= 3 && ales <= 6) {
+                min = -0.075;
+                max = 0;
+            } else if (ales > 6 && ales <= 10) {
+                min = -0.090;
+                max = 0;
+            } else if (ales > 10 && ales <= 18) {
+                min = -0.110;
+                max = 0;
+            } else if (ales > 18 && ales <= 30) {
+                min = -0.130;
+                max = 0;
+            } else if (ales > 30 && ales <= 50) {
+                min = -0.160;
+                max = 0;
+            } else if (ales > 50 && ales <= 80) {
+                min = -0.190;
+                max = 0;
+            } else if (ales > 80 && ales <= 120) {
+                min = -0.220;
+                max = 0;
+            } else if (ales > 120 && ales <= 180) {
+                min = -0.250;
+                max = 0;
+            } else if (ales > 180 && ales <= 250) {
+                min = -0.290;
+                max = 0;
+            } else if (ales > 250 && ales <= 315) {
+                min = -0.320;
+                max = 0;
+            } else if (ales > 315 && ales <= 400) {
+                min = -0.360;
+                max = 0;
+            } else if (ales > 400 && ales <= 500) {
+                min = -0.400;
+                max = 0;
+            }
+        }
+        if (!isNaN(val) && min !== null && max !== null) {
+            etat.value = (val >= min && val <= max) ? 'Bon' : 'Mauvais';
+        } else {
+            etat.value = "";
+        }
+        updateColor();
+    }
+
+    if (etat) etat.addEventListener('change', updateColor);
+    if (mesure) mesure.addEventListener('input', updateEtatFromMesure);
+    if (alesage) alesage.addEventListener('input', updateEtatFromMesure);
+    if (btnAnnuler) btnAnnuler.addEventListener('click', function() {
+        etat.value = "";
+        updateColor();
+    });
+
+    updateColor();
+});
+</script>
+
+<script>
+// Gestion dynamique arbre
+document.querySelectorAll('.ligne-meca-arbre').forEach(function(ligne) {
+    const alesage = ligne.querySelector('input[type="text"]');
+    const mesure = ligne.querySelector('input[type="number"]');
+    const etat = ligne.querySelector('select');
+    const btnAnnuler = ligne.querySelector('button');
+
+    function updateColor() {
+        if (etat.value === 'Bon') {
+            etat.style.color = 'green';
+        } else if (etat.value === 'Mauvais') {
+            etat.style.color = 'red';
+        } else {
+            etat.style.color = 'black';
+        }
+    }
+
+    function updateEtatFromMesure() {
+        const val = parseFloat(mesure.value.replace(',', '.'));
+        const ales = parseFloat(alesage.value.replace(',', '.'));
+        let min = null, max = null;
+        if (!isNaN(ales)) {
+            if (ales >= 0 && ales < 3) {
+                min = 0.002;
+                max = 0.008;
+            } else if (ales >= 3 && ales <= 6) {
+                min = 0.004;
+                max = 0.012;
+            } else if (ales > 6 && ales <= 10) {
+                min = 0.006;
+                max = 0.015;
+            } else if (ales > 10 && ales <= 18) {
+                min = 0.007;
+                max = 0.018;
+            } else if (ales > 18 && ales <= 30) {
+                min = 0.008;
+                max = 0.021;
+            } else if (ales > 30 && ales <= 50) {
+                min = 0.009;
+                max = 0.025;
+            } else if (ales > 50 && ales <= 80) {
+                min = 0.011;
+                max = 0.030;
+            } else if (ales > 80 && ales <= 120) {
+                min = 0.013;
+                max = 0.035;
+            } else if (ales > 120 && ales <= 180) {
+                min = 0.015;
+                max = 0.040;
+            } else if (ales > 180 && ales <= 250) {
+                min = 0.017;
+                max = 0.046;
+            } else if (ales > 250 && ales <= 315) {
+                min = 0.020;
+                max = 0.052;
+            } else if (ales > 315 && ales <= 400) {
+                min = 0.021;
+                max = 0.057;
+            } else if (ales > 400 && ales <= 500) {
+                min = 0.023;
+                max = 0.063;
+            }
+        }
+        if (!isNaN(val) && min !== null && max !== null) {
+            etat.value = (val >= min && val <= max) ? 'Bon' : 'Mauvais';
+        } else {
+            etat.value = "";
+        }
+        updateColor();
+    }
+
+    if (etat) etat.addEventListener('change', updateColor);
+    if (mesure) mesure.addEventListener('input', updateEtatFromMesure);
+    if (alesage) alesage.addEventListener('input', updateEtatFromMesure);
+    if (btnAnnuler) btnAnnuler.addEventListener('click', function() {
+        etat.value = "";
+        updateColor();
+    });
+
+    updateColor();
+});
+</script>
+<script>
+    
+// Tableau de correspondance pour Roulement AV
+const roulementAVData = {
+
+    "100": { porteeAV: "10", alesageAV: "26" },
+    "101": { porteeAV: "12", alesageAV: "28" },
+    "102": { porteeAV: "15", alesageAV: "32" },
+    "103": { porteeAV: "17", alesageAV: "35" },
+    "104": { porteeAV: "20", alesageAV: "42" },
+    "105": { porteeAV: "25", alesageAV: "47" },
+    "106": { porteeAV: "30", alesageAV: "55" },
+    "107": { porteeAV: "35", alesageAV: "62" },
+    "108": { porteeAV: "40", alesageAV: "68" },
+    "109": { porteeAV: "45", alesageAV: "75" },
+    "110": { porteeAV: "50", alesageAV: "80" },
+    "111": { porteeAV: "55", alesageAV: "90" },
+    "112": { porteeAV: "60", alesageAV: "95" },
+    "113": { porteeAV: "65", alesageAV: "100" },
+    "114": { porteeAV: "70", alesageAV: "105" },
+    "115": { porteeAV: "75", alesageAV: "110" },
+    "116": { porteeAV: "80", alesageAV: "120" },
+    "117": { porteeAV: "85", alesageAV: "125" },
+    "118": { porteeAV: "90", alesageAV: "130" },
+    "119": { porteeAV: "95", alesageAV: "140" },
+    "120": { porteeAV: "100", alesageAV: "150" },
+
+    "200": { porteeAV: "10", alesageAV: "30" },
+    "201": { porteeAV: "12", alesageAV: "32" },
+    "202": { porteeAV: "15", alesageAV: "35" },
+    "203": { porteeAV: "17", alesageAV: "40" },
+    "204": { porteeAV: "20", alesageAV: "47" },
+    "205": { porteeAV: "25", alesageAV: "52" },
+    "206": { porteeAV: "30", alesageAV: "62" },
+    "207": { porteeAV: "35", alesageAV: "72" },
+    "208": { porteeAV: "40", alesageAV: "80" },
+    "209": { porteeAV: "45", alesageAV: "85" },
+    "210": { porteeAV: "50", alesageAV: "90" },
+    "211": { porteeAV: "55", alesageAV: "100" },
+    "212": { porteeAV: "60", alesageAV: "110" },
+    "213": { porteeAV: "65", alesageAV: "120" },
+    "214": { porteeAV: "70", alesageAV: "125" },
+    "215": { porteeAV: "75", alesageAV: "130" },
+    "216": { porteeAV: "80", alesageAV: "140" },
+    "217": { porteeAV: "85", alesageAV: "150" },
+    "218": { porteeAV: "90", alesageAV: "160" },
+    "219": { porteeAV: "95", alesageAV: "170" },
+    "220": { porteeAV: "100", alesageAV: "180" },
+
+    "300": { porteeAV: "10", alesageAV: "35" },
+    "301": { porteeAV: "12", alesageAV: "37" },
+    "302": { porteeAV: "15", alesageAV: "42" },
+    "303": { porteeAV: "17", alesageAV: "47" },
+    "304": { porteeAV: "20", alesageAV: "52" },
+    "305": { porteeAV: "25", alesageAV: "62" },
+    "306": { porteeAV: "30", alesageAV: "72" },
+    "307": { porteeAV: "35", alesageAV: "80" },
+    "308": { porteeAV: "40", alesageAV: "90" },
+    "309": { porteeAV: "45", alesageAV: "100" },
+    "310": { porteeAV: "50", alesageAV: "110" },
+    "311": { porteeAV: "55", alesageAV: "120" },
+    "312": { porteeAV: "60", alesageAV: "130" },
+    "313": { porteeAV: "65", alesageAV: "140" },
+    "314": { porteeAV: "70", alesageAV: "150" },
+    "315": { porteeAV: "75", alesageAV: "160" },
+    "316": { porteeAV: "80", alesageAV: "170" },
+    "317": { porteeAV: "85", alesageAV: "180" },
+    "318": { porteeAV: "90", alesageAV: "190" },
+    "319": { porteeAV: "95", alesageAV: "200" },
+    "320": { porteeAV: "100", alesageAV: "215" }
+// Ajoute ici toutes tes références
+
+};
+
+document.getElementById('Roulement AV').addEventListener('input', function() {
+    const val = this.value.trim();
+    let found = false;
+    for (const ref in roulementAVData) {
+        if (val.includes(ref)) {
+            document.getElementById('alesageAV').value = roulementAVData[ref]["alesageAV"];
+            document.getElementById('alesageAV').dispatchEvent(new Event('input')); // Ajoute cette ligne
+            const porteeAV = document.getElementById('porteeAV');
+            porteeAV.value = roulementAVData[ref]["porteeAV"];
+            porteeAV.dispatchEvent(new Event('input'));
+            found = true;
+            break;
+        }
+    }
+    if (!found) {
+        document.getElementById('alesageAV').value = '';
+        document.getElementById('alesageAV').dispatchEvent(new Event('input')); // Ajoute cette ligne
+        const porteeAV = document.getElementById('porteeAV');
+        porteeAV.value = '';
+        porteeAV.dispatchEvent(new Event('input'));
+    }
+});
+</script>
+
+<script>
+// Tableau de correspondance pour Roulement AR
+const roulementARData = {
+    
+    "100": { "porteeAR": "10", "alesageAR": "26" },
+    "101": { "porteeAR": "12", "alesageAR": "28" },
+    "102": { "porteeAR": "15", "alesageAR": "32" },
+    "103": { "porteeAR": "17", "alesageAR": "35" },
+    "104": { "porteeAR": "20", "alesageAR": "42" },
+    "105": { "porteeAR": "25", "alesageAR": "47" },
+    "106": { "porteeAR": "30", "alesageAR": "55" },
+    "107": { "porteeAR": "35", "alesageAR": "62" },
+    "108": { "porteeAR": "40", "alesageAR": "68" },
+    "109": { "porteeAR": "45", "alesageAR": "75" },
+    "110": { "porteeAR": "50", "alesageAR": "80" },
+    "111": { "porteeAR": "55", "alesageAR": "90" },
+    "112": { "porteeAR": "60", "alesageAR": "95" },
+    "113": { "porteeAR": "65", "alesageAR": "100" },
+    "114": { "porteeAR": "70", "alesageAR": "105" },
+    "115": { "porteeAR": "75", "alesageAR": "110" },
+    "116": { "porteeAR": "80", "alesageAR": "120" },
+    "117": { "porteeAR": "85", "alesageAR": "125" },
+    "118": { "porteeAR": "90", "alesageAR": "130" },
+    "119": { "porteeAR": "95", "alesageAR": "140" },
+    "120": { "porteeAR": "100", "alesageAR": "150" },
+
+    "200": { "porteeAR": "10", "alesageAR": "30" },
+    "201": { "porteeAR": "12", "alesageAR": "32" },
+    "202": { "porteeAR": "15", "alesageAR": "35" },
+    "203": { "porteeAR": "17", "alesageAR": "40" },
+    "204": { "porteeAR": "20", "alesageAR": "47" },
+    "205": { "porteeAR": "25", "alesageAR": "52" },
+    "206": { "porteeAR": "30", "alesageAR": "62" },
+    "207": { "porteeAR": "35", "alesageAR": "72" },
+    "208": { "porteeAR": "40", "alesageAR": "80" },
+    "209": { "porteeAR": "45", "alesageAR": "85" },
+    "210": { "porteeAR": "50", "alesageAR": "90" },
+    "211": { "porteeAR": "55", "alesageAR": "100" },
+    "212": { "porteeAR": "60", "alesageAR": "110" },
+    "213": { "porteeAR": "65", "alesageAR": "120" },
+    "214": { "porteeAR": "70", "alesageAR": "125" },
+    "215": { "porteeAR": "75", "alesageAR": "130" },
+    "216": { "porteeAR": "80", "alesageAR": "140" },
+    "217": { "porteeAR": "85", "alesageAR": "150" },
+    "218": { "porteeAR": "90", "alesageAR": "160" },
+    "219": { "porteeAR": "95", "alesageAR": "170" },
+    "220": { "porteeAR": "100", "alesageAR": "180" },
+    
+    "300": { "porteeAR": "10", "alesageAR": "35" },
+    "301": { "porteeAR": "12", "alesageAR": "37" },
+    "302": { "porteeAR": "15", "alesageAR": "42" },
+    "303": { "porteeAR": "17", "alesageAR": "47" },
+    "304": { "porteeAR": "20", "alesageAR": "52" },
+    "305": { "porteeAR": "25", "alesageAR": "62" },
+    "306": { "porteeAR": "30", "alesageAR": "72" },
+    "307": { "porteeAR": "35", "alesageAR": "80" },
+    "308": { "porteeAR": "40", "alesageAR": "90" },
+    "309": { "porteeAR": "45", "alesageAR": "100" },
+    "310": { "porteeAR": "50", "alesageAR": "110" },
+    "311": { "porteeAR": "55", "alesageAR": "120" },
+    "312": { "porteeAR": "60", "alesageAR": "130" },
+    "313": { "porteeAR": "65", "alesageAR": "140" },
+    "314": { "porteeAR": "70", "alesageAR": "150" },
+    "315": { "porteeAR": "75", "alesageAR": "160" },
+    "316": { "porteeAR": "80", "alesageAR": "170" },
+    "317": { "porteeAR": "85", "alesageAR": "180" },
+    "318": { "porteeAR": "90", "alesageAR": "190" },
+    "319": { "porteeAR": "95", "alesageAR": "200" },
+    "320": { "porteeAR": "100", "alesageAR": "215" }
+// Ajoute ici toutes tes références Roulement AR
+
+};
+document.getElementById('Roulement AR').addEventListener('input', function() {
+    const val = this.value.trim();
+    let found = false;
+    for (const ref in roulementARData) {
+        if (val.includes(ref)) {
+            document.getElementById('alesageAR').value = roulementARData[ref]["alesageAR"];
+            document.getElementById('alesageAR').dispatchEvent(new Event('input')); // Ajoute cette ligne
+            const porteeAR = document.getElementById('porteeAR');
+            porteeAR.value = roulementARData[ref]["porteeAR"];
+            porteeAR.dispatchEvent(new Event('input'));
+            found = true;
+            break;
+        }
+    }
+    if (!found) {
+        document.getElementById('alesageAR').value = '';
+        document.getElementById('alesageAR').dispatchEvent(new Event('input')); // Ajoute cette ligne
+        const porteeAR = document.getElementById('porteeAR');
+        porteeAR.value = '';
+        porteeAR.dispatchEvent(new Event('input'));
+    }
+});
+</script>
+
+
+<script>
+    // Calcul et affichage de la tolérance pour portee AV
+document.getElementById('porteeAV').addEventListener('input', function() {
+    const val = parseFloat(this.value.replace(',', '.'));
+    const toleranceInput = document.getElementById('tolerance-porteeAV');
+    if (!isNaN(val) && val >= 0 && val <= 3) {
+        toleranceInput.value = '+0.002 à +0.006';
+    } else if (!isNaN(val) && val > 3 && val <= 6) {
+            toleranceInput.value = '+0.004 à +0.009';   
+    } else if (!isNaN(val) && val > 6 && val <= 10) {
+            toleranceInput.value = '+0.006 à +0.012';
+    } else if (!isNaN(val) && val > 10 && val <= 18) {
+            toleranceInput.value = '+0.007 à +0.015';
+    } else if (!isNaN(val) && val > 18 && val <= 30) {
+            toleranceInput.value = '+0.008 à +0.017';
+    } else if (!isNaN(val) && val > 30 && val <= 50) {
+            toleranceInput.value = '+0.009 à +0.020';
+    } else if (!isNaN(val) && val > 50 && val <= 80) {
+            toleranceInput.value = '+0.011 à +0.024';
+    } else if (!isNaN(val) && val > 80 && val <= 120) {
+            toleranceInput.value = '+0.013 à +0.028';
+    } else if (!isNaN(val) && val > 120 && val <= 180) {
+            toleranceInput.value = '+0.015 à +0.033';
+    } else if (!isNaN(val) && val > 180 && val <= 250) {
+            toleranceInput.value = '+0.017 à +0.037';
+    } else if (!isNaN(val) && val > 250 && val <= 315) {
+            toleranceInput.value = '+0.020 à +0.043';
+    } else if (!isNaN(val) && val > 315 && val <= 400) {
+            toleranceInput.value = '+0.021 à +0.046';
+    } else if (!isNaN(val) && val > 400 && val <= 500) {
+            toleranceInput.value = '+0.023 à +0.050';
+    } else {
+        toleranceInput.value = '';
+    }
+});
+</script>
+
+<script>
+    // Calcul et affichage de la tolérance pour portee AR
+document.getElementById('porteeAR').addEventListener('input', function() {
+    const val = parseFloat(this.value.replace(',', '.'));
+    const toleranceInput = document.getElementById('tolerance-porteeAR');
+    if (!isNaN(val) && val > 0 && val <=3) {
+        toleranceInput.value = '+0.002 à +0.006';
+    } else if (!isNaN(val) && val > 3 && val <= 6) {
+            toleranceInput.value = '+0.004 à +0.009';
+    } else if (!isNaN(val) && val > 6 && val <= 10) {
+            toleranceInput.value = '+0.006 à +0.012';
+    } else if (!isNaN(val) && val > 10 && val <= 18) {
+            toleranceInput.value = '+0.007 à +0.015';
+    } else if (!isNaN(val) && val > 18 && val <= 30) {
+            toleranceInput.value = '+0.008 à +0.017';
+    } else if (!isNaN(val) && val > 30 && val <= 50) {
+            toleranceInput.value = '+0.009 à +0.020';
+    } else if (!isNaN(val) && val > 50 && val <= 80) {
+            toleranceInput.value = '+0.011 à +0.024';
+    } else if (!isNaN(val) && val > 80 && val <= 120) {
+            toleranceInput.value = '+0.013 à +0.028';
+    } else if (!isNaN(val) && val > 120 && val <= 180) {
+            toleranceInput.value = '+0.015 à +0.033';
+    } else if (!isNaN(val) && val > 180 && val <= 250) {
+            toleranceInput.value = '+0.017 à +0.037';
+    } else if (!isNaN(val) && val > 250 && val <= 315) {
+            toleranceInput.value = '+0.020 à +0.043';
+    } else if (!isNaN(val) && val > 315 && val <= 400) {
+            toleranceInput.value = '+0.021 à +0.046';
+    } else if (!isNaN(val) && val > 400 && val <= 500) {
+            toleranceInput.value = '+0.023 à +0.050';
+    } else {
+        toleranceInput.value = '';
+    }
+});
+</script>
+
+<script>
+    // Calcul et affichage de la tolérance alesage Av
+document.getElementById('alesageAV').addEventListener('input', function() {
+    const val = parseFloat(this.value.replace(',', '.'));
+    const toleranceInput = document.getElementById('tolerance-alesageAV');
+    if (!isNaN(val) && val >= 0 && val <= 3) {    
+        toleranceInput.value = '0 à +0.010';
+    } else if (!isNaN(val) && val > 3 && val <= 6) {
+            toleranceInput.value = '0 à +0.012';
+    } else if (!isNaN(val) && val > 6 && val <= 10) {
+            toleranceInput.value = '0 à +0.015';
+    } else if (!isNaN(val) && val > 10 && val <= 18) {
+            toleranceInput.value = '0 à +0.018';
+    } else if (!isNaN(val) && val > 18 && val <= 30) {
+            toleranceInput.value = '0 à +0.021';
+    } else if (!isNaN(val) && val > 30 && val <= 50) {
+            toleranceInput.value = '0 à +0.025';
+    } else if (!isNaN(val) && val > 50 && val <= 80) {
+            toleranceInput.value = '0 à +0.030';
+    } else if (!isNaN(val) && val > 80 && val <= 120) {
+            toleranceInput.value = '0 à +0.035';
+    } else if (!isNaN(val) && val > 120 && val <= 180) {
+            toleranceInput.value = '0 à +0.040';
+    } else if (!isNaN(val) && val > 180 && val <= 250) {
+            toleranceInput.value = '0 à +0.046';
+    } else if (!isNaN(val) && val > 250 && val <= 315) {
+            toleranceInput.value = '0 à +0.052';
+    } else if (!isNaN(val) && val > 315 && val <= 400) {
+            toleranceInput.value = '0 à +0.057';
+    } else if (!isNaN(val) && val > 400 && val <= 500) {
+            toleranceInput.value = '0 à +0.063';
+    } else {
+        toleranceInput.value = '';
+    }
+});
+</script>
+
+<script>
+    // Calcul et affichage de la tolérance alesage AR
+document.getElementById('alesageAR').addEventListener('input', function() { 
+    const val = parseFloat(this.value.replace(',', '.'));
+    const toleranceInput = document.getElementById('tolerance-alesageAR');
+    if (!isNaN(val) && val >= 0 && val <= 3) {    
+        toleranceInput.value = '0 à +0.010';
+    } else if (!isNaN(val) && val > 3 && val <= 6) {
+            toleranceInput.value = '0 à +0.012';
+    } else if (!isNaN(val) && val > 6 && val <= 10) {
+            toleranceInput.value = '0 à +0.015';
+    } else if (!isNaN(val) && val > 10 && val <= 18) {
+            toleranceInput.value = '0 à +0.018';
+    } else if (!isNaN(val) && val > 18 && val <= 30) {
+            toleranceInput.value = '0 à +0.021';
+    } else if (!isNaN(val) && val > 30 && val <= 50) {
+            toleranceInput.value = '0 à +0.025';
+    } else if (!isNaN(val) && val > 50 && val <= 80) {
+            toleranceInput.value = '0 à +0.030';
+    } else if (!isNaN(val) && val > 80 && val <= 120) {
+            toleranceInput.value = '0 à +0.035';
+    } else if (!isNaN(val) && val > 120 && val <= 180) {
+            toleranceInput.value = '0 à +0.040';
+    } else if (!isNaN(val) && val > 180 && val <= 250) {
+            toleranceInput.value = '0 à +0.046';
+    } else if (!isNaN(val) && val > 250 && val <= 315) {
+            toleranceInput.value = '0 à +0.052';
+    } else if (!isNaN(val) && val > 315 && val <= 400) {
+            toleranceInput.value = '0 à +0.057';
+    } else if (!isNaN(val) && val > 400 && val <= 500) {
+            toleranceInput.value = '0 à +0.063';
+    } else {
+        toleranceInput.value = '';
+    }
+});
+</script>
+
+<!-- Synchronisation automatique du diamètre d'arbre entre plaque signalitique et ligne meca arbre -->
+        <script>
+        document.getElementById('diametre-arbre').addEventListener('input', function() {
+            // Synchronisation automatique du diamètre arbre vers alésage arbre
+            var alesageArbre = document.getElementById('alesage-arbre');
+            if (alesageArbre && alesageArbre !== this) {
+                alesageArbre.value = this.value;
+            }
+            // Calcul automatique de la tolérance alésage arbre
+            var tolAlesageInput = document.getElementById('tolerance-alesage-arbre');
+            var val = parseFloat(this.value.replace(',', '.'));
+            if (tolAlesageInput) {
+                if (!isNaN(val) && val >= 0 && val <= 3) {
+                    tolAlesageInput.value = '0 à +0.010';
+                } else if (!isNaN(val) && val > 3 && val <= 6) {
+                    tolAlesageInput.value = '0 à +0.012';
+                } else if (!isNaN(val) && val > 6 && val <= 10) {
+                    tolAlesageInput.value = '0 à +0.015';
+                } else if (!isNaN(val) && val > 10 && val <= 18) {
+                    tolAlesageInput.value = '0 à +0.018';
+                } else if (!isNaN(val) && val > 18 && val <= 30) {
+                    tolAlesageInput.value = '0 à +0.021';
+                } else if (!isNaN(val) && val > 30 && val <= 50) {
+                    tolAlesageInput.value = '0 à +0.025';
+                } else if (!isNaN(val) && val > 50 && val <= 80) {
+                    tolAlesageInput.value = '0 à +0.030';
+                } else if (!isNaN(val) && val > 80 && val <= 120) {
+                    tolAlesageInput.value = '0 à +0.035';
+                } else if (!isNaN(val) && val > 120 && val <= 180) {
+                    tolAlesageInput.value = '0 à +0.040';
+                } else if (!isNaN(val) && val > 180 && val <= 250) {
+                    tolAlesageInput.value = '0 à +0.046';
+                } else if (!isNaN(val) && val > 250 && val <= 315) {
+                    tolAlesageInput.value = '0 à +0.052';
+                } else if (!isNaN(val) && val > 315 && val <= 400) {
+                    tolAlesageInput.value = '0 à +0.057';
+                } else if (!isNaN(val) && val > 400 && val <= 500) {
+                    tolAlesageInput.value = '0 à +0.063';
+                } else {
+                    tolAlesageInput.value = '';
+                }
+            }
+        });
+        </script>
+
+<script>
+// Fonction pour récupérer toutes les valeurs du formulaire
+function getFormData() {
+    const data = {};
+    document.querySelectorAll('input, textarea, select').forEach(el => {
+        if (el.id) {
+            if (el.type === 'checkbox') {
+                data[el.id] = el.checked;
+            } else {
+                data[el.id] = el.value;
+            }
+        }
+    });
+    return data;
+}
+
+// Fonction pour remplir le formulaire avec des données
+function setFormData(data) {
+    Object.keys(data).forEach(key => {
+        const el = document.getElementById(key);
+        if (el) {
+            if (el.type === 'checkbox') {
+                el.checked = data[key];
+            } else {
+                el.value = data[key];
+            }
+        }
+    });
+}
+
+// Sauvegarder les données sur le serveur
+function sauvegarder() {
+    const data = getFormData();
+    if (!data.affaire) {
+        alert('Veuillez renseigner le champ Affaire.');
+        return;
+    }
+    fetch('sauvegarde.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'save', affaire: data.affaire, data })
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res.success) alert('Sauvegarde réussie !');
+        else alert('Erreur lors de la sauvegarde.');
+    });
+}
+
+// Charger les données depuis le serveur
+function charger() {
+    const affaire = document.getElementById('affaire').value;
+    if (!affaire) {
+        alert('Veuillez renseigner le champ Affaire.');
+        return;
+    }
+    fetch('sauvegarde.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'load', affaire })
+    })
+    .then(r => r.json())
+    .then(res => {
+        if (res.success && res.data) {
+            setFormData(res.data);
+            alert('Données chargées !');
+        } else {
+            alert('Aucune donnée trouvée pour cette affaire.');
+        }
+    });
+}
+</script>
+</body>
+</html>
